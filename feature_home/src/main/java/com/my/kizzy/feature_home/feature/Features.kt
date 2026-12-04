@@ -101,7 +101,7 @@ fun Features(
                     Box(modifier = Modifier
                         .size(featureSize)
                         .padding(9.dp)
-                        .aspectRatio(1f)
+                        .aspectRatio(1.25f)
                         .clip(homeItems[i].shape)
                         .background(
                             brush = if (homeItems[i].isChecked) {
@@ -171,7 +171,7 @@ fun Features(
                 Box(modifier = Modifier
                     .size(featureSize)
                     .padding(9.dp)
-                    .aspectRatio(1f)
+                    .aspectRatio(1.25f)
                     .clip(homeItems[i].shape)
                     .background(
                         brush = if (homeItems[i].isChecked) {
