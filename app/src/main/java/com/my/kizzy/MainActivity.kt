@@ -40,11 +40,10 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         runBlocking {
-            if (Build.VERSION.SDK_INT < 33)
-                AppCompatDelegate.setApplicationLocales(
-                    LocaleListCompat.forLanguageTags(getLanguageConfig())
+            AppCompatDelegate.setApplicationLocales(
+    LocaleListCompat.forLanguageTags("pt")
                 )
-        }
+       }
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
             SettingsProvider(windowSizeClass.widthSizeClass) {
