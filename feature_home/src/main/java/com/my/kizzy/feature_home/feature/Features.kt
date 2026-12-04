@@ -229,7 +229,8 @@ fun Features(
     else
         MaterialTheme.colorScheme.onSecondaryContainer,
     modifier = Modifier.weight(2f)
-)                       Text(
+)                      
+                        Text(
     text = when (i) {
         0 -> "Exiba seus apps"
         1 -> "Compartilhe suas mídias"
