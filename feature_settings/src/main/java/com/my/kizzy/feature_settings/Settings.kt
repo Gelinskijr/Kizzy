@@ -120,14 +120,6 @@ fun SettingsDrawer(
                 }
                 item {
                     SettingsItemCard(
-                        title = stringResource(id = R.string.logs),
-                        icon = Icons.Outlined.BugReport
-                    ) {
-                        navigateToLogsScreen()
-                    }
-                }
-                item {
-                    SettingsItemCard(
                         title = stringResource(id = R.string.settings),
                         icon = Icons.Outlined.Settings
                     ) {
@@ -145,27 +137,11 @@ fun SettingsDrawer(
                 }
                 item {
                     SettingsItemCard(
-                        title = stringResource(id = R.string.drawer_faq),
-                        icon = Icons.AutoMirrored.Rounded.HelpOutline
-                    ) {
-                        uriHandler.openUri("https://kizzy.vercel.app/#FAQ")
-                    }
-                }
-                item {
-                    SettingsItemCard(
                         title = "Discord",
                         icon = ImageVector.vectorResource(id = R.drawable.ic_discord)
                     ) {
                         //Discord Server Link
                         uriHandler.openUri(chips.first().url)
-                    }
-                }
-                item {
-                    SettingsItemCard(
-                        title = stringResource(id = R.string.about),
-                        icon = Icons.Outlined.Info
-                    ) {
-                        navigateToAbout()
                     }
                 }
                 item {
