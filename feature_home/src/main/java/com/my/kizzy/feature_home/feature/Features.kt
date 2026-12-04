@@ -13,6 +13,7 @@
 package com.my.kizzy.feature_home.feature
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -103,6 +104,11 @@ fun Features(
                         .padding(9.dp)
                         .aspectRatio(1.25f)
                         .clip(homeItems[i].shape)
+                        .border(
+                        width = 1.dp,
+                       color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                      shape = homeItems[i].shape
+                            )
                         .background(
                             brush = if (homeItems[i].isChecked) {
                                 Brush.linearGradient(
@@ -173,6 +179,11 @@ fun Features(
                     .padding(9.dp)
                     .aspectRatio(1.25f)
                     .clip(homeItems[i].shape)
+                        .border(
+                        width = 1.dp,
+                       color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                      shape = homeItems[i].shape
+                            )
                     .background(
                         brush = if (homeItems[i].isChecked) {
                             Brush.linearGradient(
