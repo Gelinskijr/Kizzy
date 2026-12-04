@@ -128,8 +128,7 @@ fun Features(
                                 .padding(12.dp)
                         ) {
                             Icon(
-                                tint = if (homeItems[i].isChecked) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.secondary,
+                                tint = androidx.compose.ui.graphics.Color.Unspecified,
                                 painter = painterResource(id = homeItems[i].icon),
                                 contentDescription = "",
                                 modifier = Modifier
@@ -202,8 +201,7 @@ fun Features(
                             .padding(12.dp)
                     ) {
                         Icon(
-                            tint = if (homeItems[i].isChecked) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.secondary,
+                            tint = androidx.compose.ui.graphics.Color.Unspecified,
                             painter = painterResource(id = homeItems[i].icon),
                             contentDescription = "",
                             modifier = Modifier
