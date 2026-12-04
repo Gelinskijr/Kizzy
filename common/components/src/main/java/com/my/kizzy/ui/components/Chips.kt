@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
+import com.my.kizzy.resources.R
 
 data class Chips(
     val title: String,
@@ -37,7 +41,8 @@ fun ChipSection() {
                     }
                     .clip(RoundedCornerShape(12.dp))
                     .background(
-                        MaterialTheme.colorScheme.secondaryContainer
+                        if (it == 0) Color(0xFF5865F2)
+else Color(0xFF24212B)
                     )
                     .padding(15.dp)
             )
@@ -49,10 +54,24 @@ fun ChipSection() {
                         .fillMaxWidth()
                 )
                 {
-                    Text(
-                        text = chips[it].title,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
+                    Icon(
+    painter = painterResource(
+        id = if (it == 0)
+            R.drawable.ic_discord_social
+        else
+            R.drawable.ic_tiktok_social
+    ),
+    contentDescription = null,
+    tint = Color.White,
+    modifier = Modifier.size(22.dp)
+)
+
+Spacer(modifier = Modifier.width(10.dp))
+
+Text(
+    text = chips[it].title,
+    color = Color.White
+)
                 }
             }
         }
