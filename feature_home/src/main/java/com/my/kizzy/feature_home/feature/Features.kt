@@ -142,6 +142,19 @@ fun Features(
                                 else MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.weight(2f)
                             )
+                            Text(
+    text = when (i) {
+        0 -> "Exiba seus apps"
+        1 -> "Compartilhe suas mídias"
+        2 -> "Crie seu próprio status"
+        3 -> "Mostre o que está jogando"
+        4 -> "Recursos experimentais"
+        5 -> "Futuras atualizações"
+        else -> ""
+    },
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+)
                             Row(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
@@ -216,6 +229,18 @@ fun Features(
     else
         MaterialTheme.colorScheme.onSecondaryContainer,
     modifier = Modifier.weight(2f)
+)                       Text(
+    text = when (i) {
+        0 -> "Exiba seus apps"
+        1 -> "Compartilhe suas mídias"
+        2 -> "Crie seu próprio status"
+        3 -> "Mostre o que está jogando"
+        4 -> "Recursos experimentais"
+        5 -> "Futuras atualizações"
+        else -> ""
+    },
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
 )
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
