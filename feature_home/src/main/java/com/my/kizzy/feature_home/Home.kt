@@ -338,34 +338,34 @@ fun HomeScreenPreview() {
 
 val fakeFeatures = listOf(
     HomeFeature(
-        title = "App Detection",
+        title = "Detectação de apps",
         icon = R.drawable.ic_apps,
         shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
         tooltipText = ToolTipContent.APP_DETECTION_DOCS
     ), HomeFeature(
-        title = "Media RPC",
+        title = "Transmissão de mídias",
         icon = R.drawable.ic_media_rpc,
         shape = RoundedCornerShape(44.dp, 20.dp, 44.dp, 20.dp),
         tooltipText = ToolTipContent.MEDIA_RPC_DOCS
     ), HomeFeature(
-        title = "Custom RPC",
+        title = "Customizar transmissão",
         icon = R.drawable.ic_rpc_placeholder,
         shape = RoundedCornerShape(44.dp, 20.dp, 44.dp, 20.dp),
         tooltipText = ToolTipContent.CUSTOM_RPC_DOCS
     ), HomeFeature(
-        title = "Console RPC",
+        title = "Console",
         icon = R.drawable.ic_console_games,
         shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
         tooltipText = ToolTipContent.CONSOLE_RPC_DOCS
     ),
     HomeFeature(
-        title = "Experimental RPC",
+        title = "Experimental",
         icon = R.drawable.ic_dev_rpc,
         shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
         tooltipText = ToolTipContent.EXPERIMENTAL_RPC_DOCS
     ),
     HomeFeature(
-        title = "Coming Soon",
+        title = "Chegará logo",
         icon = R.drawable.ic_info,
         shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
         showSwitch = false
