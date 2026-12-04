@@ -46,33 +46,11 @@ private const val HEBREW = 23
 
 val languages: Map<Int, String> =
     mapOf(
-        Pair(ENGLISH, "en"),
-        Pair(TURKISH, "tr"),
-        Pair(DUTCH, "nl"),
-        Pair(RUSSIAN, "ru"),
-        Pair(POLISH, "pl"),
-        Pair(PORTUGUESE, "pt"),
-        Pair(INDONESIAN, "in"),
-        Pair(SIMPLIFIED_CHINESE, "zh"),
-        Pair(TRADITIONAL_CHINESE, "zh-TW"),
-        Pair(BURMESE, "mm"),
-        Pair(VIETNAMESE, "vi"),
-        Pair(ITALIAN, "it"),
-        Pair(FILIPINO, "fil"),
-        Pair(FRENCH, "fr"),
-        Pair(CROATIAN, "hr"),
-        Pair(FARSI, "fa"),
-        Pair(GERMAN, "de"),
-        Pair(THAI, "th"),
-        Pair(JAPANESE, "ja"),
-        Pair(KOREAN, "kr"),
-        Pair(ARABIC, "ar"),
-        Pair(SPANISH, "es"),
-        Pair(HEBREW, "he")
-    ).toList().sortedBy { (_, value) -> value }.toMap()
+        Pair(PORTUGUESE, "pt")
+    )
 
 fun getLanguageConfig(languageNumber: Int = Prefs[Prefs.LANGUAGE]): String {
-    return if (languages.containsKey(languageNumber)) languages[languageNumber].toString() else ""
+    return "pt"
 }
 
 private fun getLanguageNumberByCode(languageCode: String): Int {
@@ -83,11 +61,7 @@ private fun getLanguageNumberByCode(languageCode: String): Int {
 }
 
 fun getLanguageNumber(): Int {
-    return if (Build.VERSION.SDK_INT >= 33)
-        getLanguageNumberByCode(
-            LocaleListCompat.getAdjustedDefault()[0]?.toLanguageTag().toString()
-        )
-    else Prefs[Prefs.LANGUAGE, SYSTEM_DEFAULT]
+    return PORTUGUESE
 }
 
 @Composable
