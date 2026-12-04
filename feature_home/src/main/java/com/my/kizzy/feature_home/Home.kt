@@ -11,7 +11,13 @@
  */
 
 package com.my.kizzy.feature_home
-
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import android.content.ComponentName
 import android.os.Build
 import android.widget.Toast
@@ -38,7 +44,7 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
@@ -149,16 +155,13 @@ fun Home(
                 .fillMaxSize()
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
-                LargeTopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(id = R.string.welcome) + ", ${user?.globalName ?: user?.username ?: ""}",
-                            style = if (isCollapsed) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge,
-                            maxLines = if (isCollapsed) 1 else Int.MAX_VALUE,
-                            overflow = if (isCollapsed) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip,
-                            modifier = Modifier.padding(end = if (isCollapsed) 0.dp else 12.dp)
-                        )
-                    },
+                TopAppBar(
+    title = {
+        Text(
+            text = "PURPLEVISION",
+            style = MaterialTheme.typography.titleLarge
+        )
+    },
                     navigationIcon = {
                         IconButton(
                             onClick = { scope.launch { drawerState.open() } },
@@ -202,6 +205,57 @@ fun Home(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
+                    Column(
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 16.dp, vertical = 8.dp)
+        .clip(RoundedCornerShape(18.dp))
+        .background(
+            Brush.linearGradient(
+                colors = listOf(
+                    Color(0xFF54228E),
+                    Color(0xFF241334)
+                )
+            )
+        )
+        .border(
+            1.dp,
+            Color(0xFF7444AA),
+            RoundedCornerShape(18.dp)
+        )
+        .padding(20.dp)
+) {
+    Text(
+        text = "versão beta",
+        color = Color(0xFFCEAEFF),
+        fontSize = 11.sp,
+        letterSpacing = 3.sp
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Text(
+        text = "Bem-vindo(a)!",
+        color = Color.White,
+        fontSize = 27.sp
+    )
+
+    Spacer(modifier = Modifier.height(5.dp))
+
+    Text(
+        text = "Personalize seu Discord.",
+        color = Color(0xFFD9C5EE),
+        fontSize = 14.sp
+    )
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    Text(
+        text = "● PURPLEVISION • V1.0",
+        color = Color(0xFF83E4AD),
+        fontSize = 11.sp
+    )
+                    }
                     ChipSection()
                     Text(
                         text = stringResource(id = R.string.features),
