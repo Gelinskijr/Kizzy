@@ -55,7 +55,7 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, AppDetectionService::class.java))
             },
-            shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
+            shape = RoundedCornerShape(14.dp),
             tooltipText = stringResource(id = R.string.main_appDetection_details),
             featureDocsLink = ToolTipContent.APP_DETECTION_DOCS_LINK
         ), HomeFeature(
@@ -76,7 +76,7 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, MediaRpcService::class.java))
             },
-            shape = RoundedCornerShape(44.dp, 20.dp, 44.dp, 20.dp),
+            shape = RoundedCornerShape(14.dp),
             tooltipText = stringResource(id = R.string.main_mediaRpc_details),
             featureDocsLink = ToolTipContent.MEDIA_RPC_DOCS_LINK
         ), HomeFeature(
@@ -101,7 +101,7 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, CustomRpcService::class.java))
             },
-            shape = RoundedCornerShape(44.dp, 20.dp, 44.dp, 20.dp),
+            shape = RoundedCornerShape(14.dp),
             showSwitch = Prefs[Prefs.LAST_RUN_CUSTOM_RPC, ""].isNotEmpty(),
             tooltipText = stringResource(id = R.string.main_customRpc_details),
             featureDocsLink = ToolTipContent.CUSTOM_RPC_DOCS_LINK
@@ -127,7 +127,7 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, CustomRpcService::class.java))
             },
-            shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
+            shape = RoundedCornerShape(14.dp),
             showSwitch = Prefs[Prefs.LAST_RUN_CONSOLE_RPC, ""].isNotEmpty(),
             tooltipText = stringResource(id = R.string.main_consoleRpc_details),
             featureDocsLink = ToolTipContent.CONSOLE_RPC_DOCS_LINK
@@ -147,7 +147,7 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, ExperimentalRpc::class.java))
             },
-            shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
+            shape = RoundedCornerShape(14.dp),
             showSwitch = hasUsageAccess.value && hasNotificationAccess.value && userVerified,
             tooltipText = stringResource(id = R.string.main_experimentalRpc_details),
             featureDocsLink = ToolTipContent.EXPERIMENTAL_RPC_DOCS_LINK
@@ -155,7 +155,7 @@ fun homeFeaturesProvider(
         HomeFeature(
             title = stringResource(id = R.string.main_comingSoon),
             icon = R.drawable.ic_info,
-            shape = RoundedCornerShape(20.dp, 44.dp, 20.dp, 44.dp),
+            shape = RoundedCornerShape(14.dp),
             showSwitch = false
         )
     )
