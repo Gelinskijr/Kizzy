@@ -43,12 +43,7 @@ fun Language(
         }
     ) {
         LazyColumn(modifier = Modifier.padding(it)) {
-            item {
-                PreferenceSingleChoiceItem(
-                    text = stringResource(R.string.follow_system),
-                    selected = locale == SYSTEM_DEFAULT
-                ) { changeLanguage(SYSTEM_DEFAULT) }
-            }
+        
             for (language in languages) {
                 item {
                     PreferenceSingleChoiceItem(
