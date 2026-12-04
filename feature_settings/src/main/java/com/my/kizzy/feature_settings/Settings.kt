@@ -93,8 +93,8 @@ fun SettingsDrawer(
                 },
                 modifier = Modifier.padding(top = 8.dp, bottom = 10.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.app_name),
+                Text(  
+                    text = "Purple",
                     style = MaterialTheme.typography.titleSmall
                 )
             }
