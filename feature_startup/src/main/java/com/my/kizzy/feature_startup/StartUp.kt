@@ -95,7 +95,7 @@ fun StartUp(
     Scaffold(topBar = {
         TopAppBar(title = {
             Text(
-                text = stringResource(id = R.string.app_name),
+                text = "PURPLE",
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.W600),
                 color = MaterialTheme.colorScheme.primary
             )
