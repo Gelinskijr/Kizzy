@@ -100,9 +100,8 @@ fun Features(
                     },
                 ) {
                     Box(modifier = Modifier
-                        .size(featureSize)
-                        .padding(9.dp)
-                        .aspectRatio(1.25f)
+                        .size(width = featureSize, height = 135.dp)
+                        .padding(5.dp)
                         .clip(homeItems[i].shape)
                         .border(
                         width = 1.dp,
@@ -126,7 +125,7 @@ fun Features(
                         Column(
                             Modifier
                                 .fillMaxSize()
-                                .padding(15.dp, 15.dp, 2.dp, 15.dp)
+                                .padding(12.dp)
                         ) {
                             Icon(
                                 tint = if (homeItems[i].isChecked) MaterialTheme.colorScheme.primary
@@ -139,7 +138,7 @@ fun Features(
                             )
                             Text(
                                 text = homeItems[i].title,
-                                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.W500),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.W600),
                                 color = if (homeItems[i].isChecked) MaterialTheme.colorScheme.onPrimaryContainer
                                 else MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.weight(2f)
@@ -161,7 +160,7 @@ fun Features(
                                     )
                                     KSwitch(
                                         checked = homeItems[i].isChecked,
-                                        modifier = Modifier.rotate(-90f),
+                                        modifier = Modifier,
                                         onClick = {
                                             homeItems[i].onCheckedChange(!homeItems[i].isChecked)
                                             onValueUpdate(i)
@@ -175,9 +174,8 @@ fun Features(
             }
             else {
                 Box(modifier = Modifier
-                    .size(featureSize)
-                    .padding(9.dp)
-                    .aspectRatio(1.25f)
+                    .size(width = featureSize, height = 135.dp)
+                    .padding(5.dp)
                     .clip(homeItems[i].shape)
                         .border(
                         width = 1.dp,
@@ -201,7 +199,7 @@ fun Features(
                     Column(
                         Modifier
                             .fillMaxSize()
-                            .padding(15.dp, 15.dp, 2.dp, 15.dp)
+                            .padding(12.dp)
                     ) {
                         Icon(
                             tint = if (homeItems[i].isChecked) MaterialTheme.colorScheme.primary
@@ -212,13 +210,15 @@ fun Features(
                                 .weight(1f)
                                 .padding(5.dp, 0.dp)
                         )
-                        Text(
-                            text = homeItems[i].title,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.W500),
-                            color = if (homeItems[i].isChecked) MaterialTheme.colorScheme.onPrimaryContainer
-                            else MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.weight(2f)
-                        )
+                               Text(
+    text = homeItems[i].title,
+    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.W600),
+    color = if (homeItems[i].isChecked)
+        MaterialTheme.colorScheme.onPrimaryContainer
+    else
+        MaterialTheme.colorScheme.onSecondaryContainer,
+    modifier = Modifier.weight(2f)
+)
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
@@ -236,7 +236,7 @@ fun Features(
                                 )
                                 KSwitch(
                                     checked = homeItems[i].isChecked,
-                                    modifier = Modifier.rotate(-90f),
+                                    modifier = Modifier,
                                     onClick = {
                                         homeItems[i].onCheckedChange(!homeItems[i].isChecked)
                                         onValueUpdate(i)
