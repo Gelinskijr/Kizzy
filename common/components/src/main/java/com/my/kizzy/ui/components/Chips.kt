@@ -21,7 +21,7 @@ data class Chips(
 
 val chips =  listOf(
     Chips("Discord", "https://discord.gg/malditosshelby"),
-    Chips("Youtube", "https://www.tiktok.com/@aguamolhadarp?_r=1&_t=ZS-9Bw8thg58wE")
+    Chips("Tiktok", "https://www.tiktok.com/@aguamolhadarp?_r=1&_t=ZS-9Bw8thg58wE")
 )
 @Composable
 fun ChipSection() {
