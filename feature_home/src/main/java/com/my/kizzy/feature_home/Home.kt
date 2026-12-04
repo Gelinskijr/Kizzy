@@ -168,49 +168,7 @@ fun Home(
                             )
                         }
                     },
-                    actions = {
-                        if (showBadge) {
-                            BadgedBox(
-                                badge = {
-                                    Badge(
-                                        modifier = Modifier
-                                            .offset(8.dp, (-14).dp)
-                                            .size(8.dp)
-                                            .clip(CircleShape),
-                                        containerColor = MaterialTheme.colorScheme.error,
-                                        contentColor = MaterialTheme.colorScheme.onError,
-                                    )
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Update,
-                                    contentDescription = "Update",
-                                    modifier = Modifier.clickable {
-                                        Toast.makeText(
-                                            ctx,
-                                            ctx.getString(R.string.update_check_for_update),
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                        checkForUpdates()
-                                        showUpdateDialog = true
-                                    }
-                                )
-                            }
-                        } else {
-                            Icon(
-                                imageVector = Icons.Outlined.Update,
-                                contentDescription = "Update",
-                                modifier = Modifier.clickable {
-                                    Toast.makeText(
-                                        ctx,
-                                        ctx.getString(R.string.update_check_for_update),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    checkForUpdates()
-                                    showUpdateDialog = true
-                                }
-                            )
-                        }
+                actions = {
                         Spacer(modifier = Modifier.width(8.dp))
                         IconButton(onClick = { navigateToProfile() }) {
                             if (user != null) {
