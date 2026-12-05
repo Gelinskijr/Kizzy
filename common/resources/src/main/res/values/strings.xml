@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Purple</string>
+    <string name="app_name">PurpleVision</string>
     <string name="qs_tile_label" translatable="false">Purple Vision</string>
 
     <!-- Activities -->
