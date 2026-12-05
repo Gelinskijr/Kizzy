@@ -105,6 +105,15 @@ fun PurpleSplash(onFinished: () -> Unit) {
                 fontSize = 10.sp,
                 letterSpacing = 3.sp
             )
+
+            Spacer(Modifier.height(12.dp))
+
+            Text(
+                text = "By AguaMolhada",
+                color = Color(0xFFB58AFF),
+                fontSize = 12.sp,
+                letterSpacing = 1.sp
+            )
         }
 
         Column(
