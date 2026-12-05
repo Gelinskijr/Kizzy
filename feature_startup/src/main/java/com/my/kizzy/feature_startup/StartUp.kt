@@ -14,12 +14,12 @@ package com.my.kizzy.feature_startup
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -118,123 +118,113 @@ fun StartUp(
                 Modifier.fillMaxSize(), contentPadding = PaddingValues(
                     start = 15.dp, top = 0.dp, end = 15.dp, bottom = 70.dp
                 ), verticalArrangement = Arrangement.spacedBy(17.dp)
-            ) }
-            item {
-    val completed = listOf(
-        usageAccessStatus.value,
-        mediaControlStatus.value,
-        if (Build.VERSION.SDK_INT >= 33)
-            notificationPostingPerm
-        else
-            storagePermissionState.status.isGranted
-    ).count { it }
-
-    val progress by animateFloatAsState(
-        targetValue = completed / 3f,
-        animationSpec = tween(durationMillis = 800)
-    )
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(
-                        Color(0xFF54228E),
-                        Color(0xFF241334)
-                    )
-                )
-            )
-            .border(
-                1.dp,
-                Color(0xFF7444AA),
-                RoundedCornerShape(20.dp)
-            )
-            .padding(20.dp)
-    ) {
-        Text(
-            text = "CONFIGURAÇÃO INICIAL",
-            color = Color(0xFFCEAFFF),
-            fontSize = 10.sp,
-            letterSpacing = 2.sp
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "Prepare sua experiência.",
-            color = Color.White,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.SemiBold
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Configure as permissões para desbloquear os recursos do PurpleVision.",
-            color = Color(0xFFD9C5EE),
-            fontSize = 13.sp
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "Progresso da configuração",
-                color = Color(0xFFD9C5EE),
-                fontSize = 12.sp
-            )
-
-            Text(
-                text = "$completed/3",
-                color = Color(0xFFCEAFFF),
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp
-            )
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(8.dp)
-                .clip(RoundedCornerShape(50))
-                .background(Color(0xFF1B102C))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(progress)
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(
-                        if (completed == 3)
-                            Color(0xFF83E4AD)
+            ) {
+                item {
+                    val completed = listOf(
+                        usageAccessStatus.value,
+                        mediaControlStatus.value,
+                        if (Build.VERSION.SDK_INT >= 33)
+                            notificationPostingPerm
                         else
-                            Color(0xFFB58AFF)
+                            storagePermissionState.status.isGranted
+                    ).count { it }
+
+                    val progress by animateFloatAsState(
+                        targetValue = completed / 3f,
+                        animationSpec = tween(800)
                     )
-            )
-        }
 
-        Spacer(modifier = Modifier.height(10.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(
+                                        Color(0xFF54228E),
+                                        Color(0xFF241334)
+                                    )
+                                )
+                            )
+                            .padding(20.dp)
+                    ) {
+                        Text(
+                            text = "PURPLEVISION",
+                            color = Color(0xFFCEAFFF),
+                            fontSize = 12.sp,
+                            letterSpacing = 2.sp
+                        )
 
-        Text(
-            text = if (completed == 3)
-                "Tudo pronto!"
-            else
-                "${completed * 100 / 3}% concluído",
-            color = if (completed == 3)
-                Color(0xFF83E4AD)
-            else
-                Color(0xFFD9C5EE),
-            fontSize = 12.sp
-        )
-    }
-            }
+                        Spacer(Modifier.height(12.dp))
+
+                        Text(
+                            text = "Prepare sua experiência.",
+                            color = Color.White,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Spacer(Modifier.height(8.dp))
+
+                        Text(
+                            text = "Configure suas permissões para continuar.",
+                            color = Color(0xFFD9C5EE),
+                            fontSize = 13.sp
+                        )
+
+                        Spacer(Modifier.height(20.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "Progresso",
+                                color = Color.White,
+                                fontSize = 13.sp
+                            )
+                            Text(
+                                text = "$completed/3",
+                                color = Color(0xFFCEAFFF),
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        Spacer(Modifier.height(10.dp))
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(Color(0xFF1B102C))
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(progress)
+                                    .height(8.dp)
+                                    .clip(RoundedCornerShape(50))
+                                    .background(
+                                        if (completed == 3)
+                                            Color(0xFF83E4AD)
+                                        else
+                                            Color(0xFFB58AFF)
+                                    )
+                            )
+                        }
+
+                        Spacer(Modifier.height(10.dp))
+
+                        Text(
+                            text = if (completed == 3)
+                                "Tudo pronto!"
+                            else
+                                "${completed * 100 / 3}% concluído",
+                            color = Color(0xFFCEAFFF),
+                            fontSize = 12.sp
+                        )
+                    }
+                }
                 item {
                     Spacer(
                         modifier = Modifier
