@@ -80,6 +80,17 @@ fun SettingsDrawer(
 ) {
     val uriHandler = LocalUriHandler.current
 
+    val showExperience = androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+
+    if (showExperience.value) {
+        ExperienceDialog {
+            showExperience.value = false
+        }
+    }
+
+
     Surface(
         modifier = Modifier
             .fillMaxHeight()
@@ -243,6 +254,16 @@ fun SettingsDrawer(
                         )
                     ) {
                         uriHandler.openUri(chips.first().url)
+                    }
+                }
+
+
+                item {
+                    SettingsItemCard(
+                        title = "Purple Experience",
+                        icon = Icons.Outlined.Info
+                    ) {
+                        showExperience.value = true
                     }
                 }
 

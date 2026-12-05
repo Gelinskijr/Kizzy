@@ -40,9 +40,16 @@ class MainActivity : AppCompatActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.my.kizzy.ui.components.PurpleExperience.init(applicationContext)
         PurpleSound.init(applicationContext)
         com.my.kizzy.ui.components.PurpleAudio.player = { sound ->
             PurpleSound.play(sound)
+
+            if (com.my.kizzy.ui.components.PurpleExperience.haptics) {
+                window.decorView.performHapticFeedback(
+                    android.view.HapticFeedbackConstants.KEYBOARD_TAP
+                )
+            }
         }
 
         usageAccessStatus = mutableStateOf(this.hasUsageAccess())

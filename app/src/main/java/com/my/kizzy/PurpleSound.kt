@@ -55,11 +55,16 @@ object PurpleSound {
 
     fun play(name: String) {
         if (!enabled) return
+        if (name == "startup") {
+            if (!com.my.kizzy.ui.components.PurpleExperience.startup) return
+        } else {
+            if (!com.my.kizzy.ui.components.PurpleExperience.sounds) return
+        }
 
         val id = sounds[name] ?: return
         if (id !in loaded) return
 
-        val level = volume.coerceIn(0f, 1f)
+        val level = com.my.kizzy.ui.components.PurpleExperience.volume.coerceIn(0f, 1f)
 
         pool?.play(id, level, level, 1, 0, 1f)
     }
