@@ -106,31 +106,18 @@ fun homeFeaturesProvider(
             tooltipText = stringResource(id = R.string.main_customRpc_details),
             featureDocsLink = ToolTipContent.CUSTOM_RPC_DOCS_LINK
         ), HomeFeature(
-            title = stringResource(id = R.string.main_consoleRpc),
-            icon = R.drawable.ic_console_games,
+            title = "Purple Studio",
+            icon = R.drawable.ic_purple_studio,
             route = Routes.CONSOLE_RPC,
-            isChecked = AppUtils.customRpcRunning(),
+            isChecked = false,
             onClick = {
                 navigateTo(it)
             },
-            onCheckedChange = {
-                if (it) {
-                    val lastRpc = Prefs[Prefs.LAST_RUN_CONSOLE_RPC, ""]
-                    val intent = Intent(ctx, CustomRpcService::class.java)
-                    intent.apply {
-                        putExtra("RPC", lastRpc)
-                    }
-                    ctx.stopService(Intent(ctx, MediaRpcService::class.java))
-                    ctx.stopService(Intent(ctx, ExperimentalRpc::class.java))
-                    ctx.stopService(Intent(ctx, AppDetectionService::class.java))
-                    ctx.startService(intent)
-                } else
-                    ctx.stopService(Intent(ctx, CustomRpcService::class.java))
-            },
+            onCheckedChange = {},
             shape = RoundedCornerShape(14.dp),
-            showSwitch = Prefs[Prefs.LAST_RUN_CONSOLE_RPC, ""].isNotEmpty(),
-            tooltipText = stringResource(id = R.string.main_consoleRpc_details),
-            featureDocsLink = ToolTipContent.CONSOLE_RPC_DOCS_LINK
+            showSwitch = false,
+            tooltipText = "Crie, personalize e gerencie suas presencas.",
+            featureDocsLink = 
         ),
         HomeFeature(
             title = stringResource(id = R.string.main_experimentalRpc),

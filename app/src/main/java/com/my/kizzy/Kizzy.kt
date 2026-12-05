@@ -33,8 +33,7 @@ import com.my.kizzy.feature_about.about.Credits
 import com.my.kizzy.feature_about.about.CreditsScreenViewModel
 import com.my.kizzy.feature_apps_rpc.AppsRPC
 import com.my.kizzy.feature_apps_rpc.AppsScreenViewModel
-import com.my.kizzy.feature_console_rpc.GamesScreen
-import com.my.kizzy.feature_console_rpc.GamesViewModel
+import com.my.kizzy.feature_console_rpc.PurpleStudio
 import com.my.kizzy.feature_custom_rpc.CustomRPC
 import com.my.kizzy.feature_custom_rpc.CustomScreenViewModel
 import com.my.kizzy.feature_home.Home
@@ -206,13 +205,10 @@ internal fun ComponentActivity.Kizzy(
                 }
             }
             animatedComposable(Routes.CONSOLE_RPC) {
-                val viewModel by viewModels<GamesViewModel>()
-                GamesScreen(
-                    onBackPressed = { navController.popBackStack() },
-                    onEvent = { viewModel.onUiEvent(it) },
-                    isSearchBarVisible = viewModel.isSearchBarVisible.value,
-                    state = viewModel.state.value,
-                    serviceEnabled = AppUtils.customRpcRunning()
+                PurpleStudio(
+                    onBackPressed = {
+                        navController.popBackStack()
+                    }
                 )
             }
             animatedComposable(Routes.LANGUAGES) {
