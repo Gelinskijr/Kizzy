@@ -117,7 +117,7 @@ fun homeFeaturesProvider(
             shape = RoundedCornerShape(14.dp),
             showSwitch = false,
             tooltipText = "Crie, personalize e gerencie suas presencas.",
-            featureDocsLink = 
+            featureDocsLink = ""
         ),
         HomeFeature(
             title = stringResource(id = R.string.main_experimentalRpc),
