@@ -118,7 +118,8 @@ fun StartUp(
                 Modifier.fillMaxSize(), contentPadding = PaddingValues(
                     start = 15.dp, top = 0.dp, end = 15.dp, bottom = 70.dp
                 ), verticalArrangement = Arrangement.spacedBy(17.dp)
-            ) item {
+            ) }
+            item {
     val completed = listOf(
         usageAccessStatus.value,
         mediaControlStatus.value,
@@ -371,3 +372,4 @@ fun StartUp(
             }
         }
     }
+}
