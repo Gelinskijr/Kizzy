@@ -85,21 +85,23 @@ import com.my.kizzy.resources.R
 import com.my.kizzy.ui.components.ChipSection
 import com.my.kizzy.ui.components.UpdateDialog
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Home(
-    state: HomeScreenState,
-    checkForUpdates: () -> Unit,
-    showBadge: Boolean,
-    features: List<HomeFeature>,
-    user: User?,
-    navigateToProfile: () -> Unit,
+Início divertido(
+    estado: HomeScreenState,
+    verificarAtualizações: () -> Unidade,
+    showBadge: Booleano,
+    recursos: Lista<HomeFeature>,
+    usuário: Usuário?,
+    navegarToProfile: () -> Unidade,
     navigateToStyleAndAppearance: () -> Unit,
-    navigateToLanguages: () -> Unit,
-    navigateToAbout: () -> Unit,
-    navigateToRpcSettings: () -> Unit,
-    navigateToLogsScreen: () -> Unit,
+    navegarParaIdiomas: () -> Unidade,
+    navigateToAbout: () -> Unidade,
+    navigateToRpcSettings: () -> Unidade,
+    navigateToLogsScreen: () -> Unidade,
 ) {
     val ctx = LocalContext.current
     var homeItems by remember {
@@ -234,11 +236,51 @@ fun Home(
 
     Spacer(modifier = Modifier.height(10.dp))
 
-    Text(
-        text = "Bem-vindo(a)!",
-        color = Color.White,
-        fontSize = 27.sp
-    )
+    Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+    if (user != null) {
+        AsyncImage(
+            model = user.getAvatarImage(),
+            contentDescription = user.username,
+            modifier = Modifier
+                .size(64.dp)
+                .clip(CircleShape)
+                .border(2.dp, Color(0xFFB58AFF), CircleShape),
+            placeholder = painterResource(R.drawable.error_avatar)
+        )
+
+        Spacer(modifier = Modifier.width(14.dp))
+    }
+
+    Column {
+        Text(
+            text = if (user != null)
+                "Olá, ${user.globalName ?: user.username}!"
+            else "Bem-vindo(a)!",
+            color = Color.White,
+            fontSize = 22.sp
+        )
+
+        Text(
+            text = if (user != null)
+                "@${user.username}"
+            else "Conecte sua conta",
+            color = Color(0xFFD9C5EE),
+            fontSize = 13.sp
+        )
+
+        Text(
+            text = if (user != null)
+                "● Conta conectada"
+            else "● Desconectado",
+            color = if (user != null)
+                Color(0xFF83E4AD)
+            else Color(0xFFFF8080),
+            fontSize = 11.sp
+        )
+    }
+}
 
     Spacer(modifier = Modifier.height(5.dp))
 
