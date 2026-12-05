@@ -184,7 +184,7 @@ fun CustomRpcScreen(
             LargeTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(id = R.string.main_customRpc),
+                        text = "Purple Live",
                         style = MaterialTheme.typography.headlineLarge,
                     )
                 },
@@ -223,6 +223,10 @@ private fun RpcTextFieldsColumn(
     LazyColumn(
         modifier = Modifier.fillMaxSize()
     ) {
+        item {
+            PurpleLivePreview(uiState.rpcConfig)
+        }
+
         item {
             SwitchBar(
                 title = stringResource(id = R.string.enable_customRpc),
