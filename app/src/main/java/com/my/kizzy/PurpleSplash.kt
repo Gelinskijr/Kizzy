@@ -66,7 +66,7 @@ fun PurpleSplash(onFinished: () -> Unit) {
         ) {
             Image(
                 painter = painterResource(
-                    id = R.mipmap.ic_launcher_foreground
+                    id = R.drawable.purplevision_logo
                 ),
                 contentDescription = "PurpleVision",
                 modifier = Modifier
