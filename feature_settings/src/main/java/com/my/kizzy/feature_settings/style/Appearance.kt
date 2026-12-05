@@ -7,6 +7,13 @@ package com.my.kizzy.feature_settings.style
  */
 
 import android.graphics.Color.parseColor
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
+import com.my.kizzy.preference.modifyDarkThemePreference
+import com.my.kizzy.preference.DarkThemePreference
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -71,93 +78,250 @@ val colorList = listOf(
     Color.Magenta
 )
 
+
+private data class PurpleThemeOption(
+    val name: String,
+    val color: Color,
+    val amoled: Boolean = false
+)
+
+private val purpleThemes = listOf(
+    PurpleThemeOption("Purple Original", Color(DEFAULT_SEED_COLOR)),
+    PurpleThemeOption("AMOLED Black", Color(0xFFAF92F1), true),
+    PurpleThemeOption("Crimson", Color(0xFFE84C61)),
+    PurpleThemeOption("Ocean Blue", Color(0xFF4285F4)),
+    PurpleThemeOption("Emerald", Color(0xFF22B983)),
+    PurpleThemeOption("Royal Gold", Color(0xFFD4AF37)),
+    PurpleThemeOption("Cyber Pink", Color(0xFFEC4899)),
+    PurpleThemeOption("Ice White", Color(0xFF90CAF9))
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Appearance(
-    onBackPressed: () -> Unit, navigateToDarkTheme: () -> Unit
+    onBackPressed: () -> Unit,
+    navigateToDarkTheme: () -> Unit
 ) {
+    val seed = LocalSeedColor.current
+    val dynamic = LocalDynamicColorSwitch.current
+    val dark = LocalDarkTheme.current
 
-    Scaffold(topBar = {
-        LargeTopAppBar(title = {
-            Text(
-                text = stringResource(id = R.string.display),
-                style = MaterialTheme.typography.headlineLarge
-            )
-        }, navigationIcon = {
-            BackButton {
-                onBackPressed()
-            }
-        })
-    }) {
-        Column(
-            Modifier.padding(it),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Column {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .aspectRatio(1.38f)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(
-                            MaterialTheme.colorScheme.inverseOnSurface
-                        )
-                        .clickable { },
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    DynamicSVGImage(
-                        modifier = Modifier.padding(60.dp),
-                        contentDescription = "palette",
-                        svgString = PALETTE
-                    )
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Purple Appearance") },
+                navigationIcon = {
+                    BackButton { onBackPressed() }
                 }
-                Spacer(modifier = Modifier.height(24.dp))
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            PurpleThemePreview()
 
-                val pagerState = rememberPagerState(initialPage = colorList.indexOf(Color(
-                    LocalSeedColor.current))
-                        .run { if (equals(-1)) 1 else this })
-                HorizontalPager(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clearAndSetSemantics { }, state = pagerState,
-                    count = colorList.size, contentPadding = PaddingValues(horizontal = 12.dp)
+            Text(
+                "Temas exclusivos",
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            purpleThemes.chunked(2).forEach { options ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Row {
-                        ColorButtons(colorList[it],last = it == colorList.lastIndex)
+                    options.forEach { option ->
+                        val selected =
+                            !dynamic &&
+                            seed == option.color.toArgb() &&
+                            dark.isHighContrastModeEnabled == option.amoled
+
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f)
+                                .border(
+                                    if (selected) 2.dp else 0.dp,
+                                    if (selected) option.color
+                                    else Color.Transparent,
+                                    RoundedCornerShape(20.dp)
+                                ),
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            onClick = {
+                                switchDynamicColor(false)
+                                modifyThemeSeedColor(
+                                    option.color.toArgb(), 0
+                                )
+                                modifyDarkThemePreference(
+                                    darkThemeValue = if (option.amoled)
+                                        DarkThemePreference.ON
+                                    else dark.darkThemeValue,
+                                    isHighContrastModeEnabled = option.amoled
+                                )
+                            }
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            if (option.amoled)
+                                                Color.Black
+                                            else option.color
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (selected) {
+                                        Icon(
+                                            Icons.Outlined.Check,
+                                            contentDescription = "Selecionado",
+                                            tint = Color.White
+                                        )
+                                    }
+                                }
+
+                                Spacer(Modifier.height(10.dp))
+                                Text(option.name, fontSize = 13.sp)
+                            }
+                        }
                     }
                 }
-                HorizontalPagerIndicator(
-                    pagerState = pagerState,
-                    pageCount = colorList.size,
-                    modifier = Modifier
-                        .clearAndSetSemantics { }
-                        .align(Alignment.CenterHorizontally)
-                        .padding(vertical = 12.dp),
-                    activeColor = MaterialTheme.colorScheme.primary,
-                    inactiveColor = MaterialTheme.colorScheme.outlineVariant,
-                    indicatorHeight = 6.dp,
-                    indicatorWidth = 6.dp
-                )
             }
+
+            Text(
+                "Preferencias visuais",
+                style = MaterialTheme.typography.titleLarge
+            )
+
             if (DynamicColors.isDynamicColorAvailable()) {
-                PreferenceSwitch(title = stringResource(id = R.string.dynamic_color),
-                    description = stringResource(
-                        id = R.string.dynamic_color_desc
-                    ),
+                PreferenceSwitch(
+                    title = "Cores dinamicas",
+                    description = "Usar as cores do papel de parede",
                     icon = Icons.Outlined.Palette,
-                    isChecked = LocalDynamicColorSwitch.current,
-                    onClick = {
-                        switchDynamicColor()
-                    })
+                    isChecked = dynamic,
+                    onClick = { switchDynamicColor() }
+                )
             }
 
             SettingItem(
-                title = stringResource(id = R.string.dark_theme),
-                description = LocalDarkTheme.current.getDarkThemeDesc(),
-                icon = Icons.Outlined.DarkMode,
+                title = "Modo de exibicao",
+                description = dark.getDarkThemeDesc(),
+                icon = Icons.Outlined.DarkMode
             ) { navigateToDarkTheme() }
+
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    switchDynamicColor(false)
+                    modifyThemeSeedColor(DEFAULT_SEED_COLOR, 0)
+                    modifyDarkThemePreference(
+                        darkThemeValue = DarkThemePreference.FOLLOW_SYSTEM,
+                        isHighContrastModeEnabled = false
+                    )
+                }
+            ) {
+                Text("Restaurar tema original")
+            }
+
+            Text(
+                "PURPLEVISION - YOUR STYLE",
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 11.sp
+            )
+        }
+    }
+}
+
+@Composable
+private fun PurpleThemePreview() {
+    val colors = MaterialTheme.colorScheme
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(26.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        colors.primaryContainer,
+                        colors.surface
+                    )
+                )
+            )
+            .padding(22.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(
+            "PREVIA DO TEMA",
+            color = colors.primary,
+            fontSize = 11.sp
+        )
+
+        Text(
+            "PURPLEVISION",
+            color = colors.primary,
+            fontSize = 27.sp
+        )
+
+        Text(
+            "Beyond your presence.",
+            color = colors.onSurface
+        )
+
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = colors.surfaceVariant
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Outlined.Palette,
+                    contentDescription = null,
+                    tint = colors.primary
+                )
+
+                Spacer(Modifier.width(12.dp))
+
+                Column {
+                    Text("Purple Live")
+                    Text(
+                        "Personalize sua presenca",
+                        fontSize = 12.sp
+                    )
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = colors.primary
+        ) {
+            Box(
+                modifier = Modifier.padding(12.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "Botao de demonstracao",
+                    color = colors.onPrimary
+                )
+            }
         }
     }
 }

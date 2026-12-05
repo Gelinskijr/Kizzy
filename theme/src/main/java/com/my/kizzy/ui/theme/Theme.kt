@@ -53,20 +53,28 @@ fun getColorScheme(
             }
         }
         else -> dynamicColorScheme(!darkTheme)
-    }.copy(
-    primary = Color(0xFFA855F7),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF321B50),
-    onPrimaryContainer = Color(0xFFE9D5FF),
-    secondaryContainer = Color(0xFF291640),
-    onSecondaryContainer = Color(0xFFE9D5FF),
-    background = Color(0xFF0D0914),
-    onBackground = Color(0xFFE9D5FF),
-    surface = Color(0xFF1A1029),
-    onSurface = Color(0xFFE9D5FF),
-    surfaceVariant = Color(0xFF321B50),
-    onSurfaceVariant = Color(0xFFE9D5FF)
-).run {
+    }.let { base ->
+        if (
+            !isDynamicColorEnabled &&
+            darkTheme &&
+            LocalSeedColor.current == 0xFFAF92F1.toInt()
+        ) {
+            base.copy(
+                primary = Color(0xFFA855F7),
+                onPrimary = Color.White,
+                primaryContainer = Color(0xFF321B50),
+                onPrimaryContainer = Color(0xFFE9D5FF),
+                secondaryContainer = Color(0xFF291640),
+                onSecondaryContainer = Color(0xFFE9D5FF),
+                background = Color(0xFF0D0914),
+                onBackground = Color(0xFFE9D5FF),
+                surface = Color(0xFF1A1029),
+                onSurface = Color(0xFFE9D5FF),
+                surfaceVariant = Color(0xFF321B50),
+                onSurfaceVariant = Color(0xFFE9D5FF)
+            )
+        } else base
+    }.run {
         if (isHighContrastModeEnabled && darkTheme) copy(
             surface = Color.Black,
             background = Color.Black,
