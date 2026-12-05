@@ -31,12 +31,26 @@ import kotlinx.coroutines.runBlocking
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
+    override fun dispatchTouchEvent(
+        ev: android.view.MotionEvent
+    ): Boolean {
+        if (ev.actionMasked ==
+            android.view.MotionEvent.ACTION_DOWN
+        ) {
+            PurpleSound.play("click")
+        }
+
+        return super.dispatchTouchEvent(ev)
+    }
+
     private lateinit var usageAccessStatus: MutableState<Boolean>
     private lateinit var notificationListenerAccess: MutableState<Boolean>
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PurpleSound.init(applicationContext)
         usageAccessStatus = mutableStateOf(this.hasUsageAccess())
         notificationListenerAccess = mutableStateOf(this.hasNotificationAccess())
         WindowCompat.setDecorFitsSystemWindows(window, false)
