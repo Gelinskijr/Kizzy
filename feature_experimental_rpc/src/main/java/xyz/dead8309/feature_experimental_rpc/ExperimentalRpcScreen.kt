@@ -12,6 +12,16 @@
 
 package xyz.dead8309.feature_experimental_rpc
 
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.sp
+
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
@@ -100,7 +110,7 @@ fun ExperimentalRpcScreen(
             LargeTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(id = R.string.main_experimentalRpc),
+                        text = "Purple Labs",
                         style = MaterialTheme.typography.headlineLarge,
                     )
                 },
@@ -139,9 +149,8 @@ fun ExperimentalRpcScreen(
                 }
             }
 
-            SwitchBar(
-                title = stringResource(id = R.string.enable_experimental_rpc),
-                isChecked = experimentalRpcRunning,
+            PurpleLabsHeader(
+                running = experimentalRpcRunning,
                 enabled = hasUsageAccess && hasNotificationAccess,
             ) {
                 experimentalRpcRunning = !experimentalRpcRunning
@@ -156,14 +165,19 @@ fun ExperimentalRpcScreen(
                     false -> context.stopService(Intent(context, ExperimentalRpc::class.java))
                 }
             }
-            LazyColumn {
+            LazyColumn(
+                modifier = Modifier.padding(horizontal = 12.dp),
+                contentPadding = PaddingValues(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 item {
-                    Subtitle(text = stringResource(R.string.general_settings))
+                    Subtitle(text = "SMART PRESENCE")
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.enable_appsRpc),
-                        description = stringResource(R.string.experimental_rpc_detect_apps),
+                        title = "Detectar aplicativos",
+                        description = "Identifique jogos e aplicativos em execução.",
                         isChecked = state.isAppsRpcPartEnabled,
                         onClick = {
                             onEvent(UiEvent.ToggleAppsRpcPart(!state.isAppsRpcPartEnabled))
@@ -178,11 +192,13 @@ fun ExperimentalRpcScreen(
                             )
                         },
                     )
+                    }
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.enable_mediaRpc),
-                        description = stringResource(R.string.experimental_rpc_detect_media),
+                        title = "Detectar mídias",
+                        description = "Identifique músicas e vídeos automaticamente.",
                         isChecked = state.isMediaRpcPartEnabled,
                         onClick = {
                             onEvent(UiEvent.ToggleMediaRpcPart(!state.isMediaRpcPartEnabled))
@@ -197,11 +213,12 @@ fun ExperimentalRpcScreen(
                             )
                         },
                     )
+                    }
                 }
                 item {
                     SettingItem(
-                        title = stringResource(R.string.app_preferences),
-                        description = stringResource(R.string.app_preferences_desc),
+                        title = "Aplicativos autorizados",
+                        description = "Gerencie os aplicativos que podem exibir atividades.",
                         icon = Icons.Outlined.AppSettingsAlt
                     ) {
                         navigateToAppSelection()
@@ -209,64 +226,74 @@ fun ExperimentalRpcScreen(
                 }
                 item {
                     Subtitle(
-                        text = stringResource(R.string.main_mediaRpc)
+                        text = "PERSONALIZAÇÃO DE MÍDIA"
                     )
                 }
 
                 // Media Display Options
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.show_cover_art),
-                        description = stringResource(R.string.show_cover_art_desc),
+                        title = "Capa do álbum",
+                        description = "Exibir a capa como imagem principal.",
                         isChecked = state.showCoverArt,
                         onClick = {
                             onEvent(UiEvent.ToggleShowCoverArt(!state.showCoverArt))
                         },
                         icon = Icons.Outlined.Image,
                     )
+                    }
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.show_app_icon),
+                        title = "Ícone do aplicativo",
                         isChecked = state.showAppIcon,
                         onClick = {
                             onEvent(UiEvent.ToggleShowAppIcon(!state.showAppIcon))
                         },
                         icon = Icons.Outlined.Apps,
                     )
+                    }
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.show_playback_state),
+                        title = "Estado da reprodução",
                         isChecked = state.showPlaybackState,
                         onClick = {
                             onEvent(UiEvent.ToggleShowPlaybackState(!state.showPlaybackState))
                         },
                         icon = Icons.Default.PlayCircle
                     )
+                    }
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.enable_timestamps),
+                        title = "Tempo de atividade",
                         isChecked = state.enableTimestamps,
                         onClick = {
                             onEvent(UiEvent.ToggleEnableTimestamps(!state.enableTimestamps))
                         },
                         icon = Icons.Default.Timer
                     )
+                    }
                 }
                 item {
+                    PurpleLabsOption {
                     PreferenceSwitch(
-                        title = stringResource(R.string.hide_on_pause),
+                        title = "Ocultar ao pausar",
                         isChecked = state.hideOnPause,
                         onClick = {
                             onEvent(UiEvent.ToggleHideOnPause(!state.hideOnPause))
                         },
                         icon = Icons.Default.PauseCircle
                     )
+                    }
                 }
                 item {
-                    Subtitle(text = stringResource(R.string.advance_settings))
+                    Subtitle(text = "CONFIGURAÇÕES AVANÇADAS")
                 }
                 item {
                     RpcFieldWithCompletions(
@@ -318,3 +345,133 @@ fun ExperimentalRpcScreen(
 }
 
 
+
+
+@Composable
+private fun PurpleLabsOption(
+    content: @Composable () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xFF21172F))
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun PurpleLabsHeader(
+    running: Boolean,
+    enabled: Boolean,
+    onToggle: () -> Unit
+) {
+    val purple = Color(0xFFC59AFF)
+    val secondary = Color(0xFFB4A7C5)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        Color(0xFF392353),
+                        Color(0xFF21172F)
+                    )
+                )
+            )
+            .padding(18.dp)
+    ) {
+        Text(
+            "PURPLE LABS",
+            color = purple,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 2.sp
+        )
+
+        Spacer(Modifier.height(6.dp))
+
+        Text(
+            "O futuro da sua presença começa aqui.",
+            color = secondary,
+            fontSize = 12.sp
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(9.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(
+                        if (running) Color(0xFF66D9A0)
+                        else Color(0xFF998BAA)
+                    )
+            )
+
+            Spacer(Modifier.width(8.dp))
+
+            Text(
+                if (running) "SERVIÇO ATIVADO"
+                else "SERVIÇO DESATIVADO",
+                color = if (running)
+                    Color(0xFF66D9A0)
+                else secondary,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    "Ativar Purple Labs",
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    "Detecção inteligente de atividades",
+                    color = secondary,
+                    fontSize = 11.sp
+                )
+            }
+
+            Switch(
+                checked = running,
+                enabled = enabled,
+                onCheckedChange = { onToggle() },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color.White,
+                    checkedTrackColor = Color(0xFF9952DF),
+                    uncheckedThumbColor = secondary,
+                    uncheckedTrackColor = Color(0xFF49365E)
+                )
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            "EXPERIMENTAL TECHNOLOGY",
+            color = purple.copy(alpha = 0.65f),
+            fontSize = 9.sp,
+            letterSpacing = 2.sp
+        )
+    }
+}
