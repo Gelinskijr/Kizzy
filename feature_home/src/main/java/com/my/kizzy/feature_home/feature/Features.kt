@@ -50,6 +50,7 @@ import com.google.accompanist.flowlayout.FlowRow
 import com.google.accompanist.flowlayout.SizeMode
 import com.my.kizzy.resources.R
 import com.my.kizzy.ui.components.KSwitch
+import com.my.kizzy.ui.components.purpleMotionClick
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -121,7 +122,7 @@ fun Features(
                                 brush
                             }
                         )
-                        .clickable { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
+                        .purpleMotionClick { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
                         Column(
                             Modifier
                                 .fillMaxSize()
@@ -207,7 +208,7 @@ fun Features(
                             brush
                         }
                     )
-                    .clickable { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
+                    .purpleMotionClick { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
                     Column(
                         Modifier
                             .fillMaxSize()

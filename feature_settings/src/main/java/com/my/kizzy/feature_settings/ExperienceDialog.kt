@@ -138,6 +138,35 @@ fun ExperienceDialog(onDismiss: () -> Unit) {
                     PurpleAudio.click()
                 }
 
+                HorizontalDivider(
+                    color = Color(0xFF392A4C)
+                )
+
+                Text(
+                    "PURPLE MOTION ENGINE",
+                    color = purple,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                ExperienceSwitch(
+                    "Animacoes premium",
+                    "Efeito suave de pressao nos cards",
+                    PurpleExperience.motion
+                ) {
+                    PurpleExperience.updateMotion(it)
+                    PurpleAudio.click()
+                }
+
+                ExperienceSwitch(
+                    "Modo desempenho",
+                    "Desativa animacoes adicionais",
+                    PurpleExperience.performanceMode
+                ) {
+                    PurpleExperience.updatePerformanceMode(it)
+                    PurpleAudio.click()
+                }
+
                 TextButton(
                     onClick = {
                         PurpleExperience.reset()

@@ -22,6 +22,22 @@ object PurpleExperience {
     var volume by mutableStateOf(0.65f)
         private set
 
+    var motion by mutableStateOf(true)
+        private set
+
+    var performanceMode by mutableStateOf(false)
+        private set
+
+    fun updateMotion(value: Boolean) {
+        motion = value
+        prefs?.edit()?.putBoolean("motion", value)?.apply()
+    }
+
+    fun updatePerformanceMode(value: Boolean) {
+        performanceMode = value
+        prefs?.edit()?.putBoolean("performance", value)?.apply()
+    }
+
     fun init(context: Context) {
         val storage = context.getSharedPreferences(
             "purple_experience",
@@ -29,6 +45,9 @@ object PurpleExperience {
         )
 
         prefs = storage
+
+        motion = storage.getBoolean("motion", true)
+        performanceMode = storage.getBoolean("performance", false)
 
         sounds = storage.getBoolean("sounds", true)
         startup = storage.getBoolean("startup", true)
@@ -58,6 +77,8 @@ object PurpleExperience {
     }
 
     fun reset() {
+        updateMotion(true)
+        updatePerformanceMode(false)
         updateSounds(true)
         updateStartup(true)
         updateHaptics(false)
