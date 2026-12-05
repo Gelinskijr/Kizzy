@@ -18,8 +18,18 @@ android {
             useSupportLibrary = true
         }
     }
+    signingConfigs {
+        create("purplevision") {
+            storeFile = file("purplevision.jks")
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("purplevision")
             isShrinkResources = true
             isMinifyEnabled = true
         }
