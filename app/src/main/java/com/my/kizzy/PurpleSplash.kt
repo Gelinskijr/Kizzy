@@ -35,9 +35,9 @@ fun PurpleSplash(onFinished: () -> Unit) {
         launch {
             opacity.animateTo(1f, tween(900))
         }
-        progress.animateTo(1f, tween(1800))
-        delay(150)
-        exit.animateTo(0f, tween(350))
+        progress.animateTo(1f, tween(8500))
+        delay(1000)
+        exit.animateTo(0f, tween(500))
         onFinished()
     }
 
