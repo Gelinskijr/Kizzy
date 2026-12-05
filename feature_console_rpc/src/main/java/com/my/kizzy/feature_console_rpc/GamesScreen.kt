@@ -13,6 +13,7 @@
 package com.my.kizzy.feature_console_rpc
 
 import android.content.Intent
+import androidx.compose.runtime.LaunchedEffect
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
@@ -273,6 +274,34 @@ fun GamesScreen(
 
                             selectedGame?.let { game ->
                                 Spacer(Modifier.height(12.dp))
+
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(140.dp)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(Color(0xFF392650)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.Filled.SportsEsports,
+                                        contentDescription = null,
+                                        tint = Color(0xFFC69AFF),
+                                        modifier = Modifier.size(48.dp)
+                                    )
+
+                                    AsyncImage(
+                                        model = purpleGameCover(game),
+                    onError = {
+                        brokenGameCovers[game.game_title] = true
+                    },
+                                        contentDescription = game.game_title,
+                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+
+                                Spacer(Modifier.height(12.dp))
                                 Text(
                                     game.game_title,
                                     color = Color.White,
@@ -409,6 +438,7 @@ fun GamesScreen(
 
                         LazyColumn {
                             items(filteredGames) { game ->
+                                val resolvedCover = purpleGameCover(game)
                                 SingleChoiceGameItem(
                                     game = game,
 
@@ -426,7 +456,7 @@ fun GamesScreen(
                                             details = info.game_title,
                                             timestampsStart = System.currentTimeMillis().toString(),
                                             status = "dnd",
-                                            largeImg = info.large_image ?: "",
+                                            largeImg = resolvedCover ?: info.large_image ?: "",
                                             smallImg = info.small_image,
                                             type = "0",
                                         )
@@ -495,7 +525,10 @@ fun SingleChoiceGameItem(
                 }
 
                 AsyncImage(
-                    model = game.large_image,
+                    model = purpleGameCover(game),
+                    onError = {
+                        brokenGameCovers[game.game_title] = true
+                    },
                     modifier = Modifier
                         .size(80.dp)
                         .clip(RoundedCornerShape(15.dp)),
@@ -636,4 +669,41 @@ fun GamesScreenPreview6() {
         isSearchBarVisible = true,
         serviceEnabled = true
     )
+}
+
+private val brokenGameCovers =
+    androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
+
+@Composable
+private fun purpleGameCover(game: Game): String? {
+
+    val context = LocalContext.current
+
+    var cover by remember(
+        game.game_title,
+        game.large_image
+    ) {
+        mutableStateOf(
+            game.large_image?.takeIf {
+                it.isNotBlank()
+            }
+        )
+    }
+
+    val broken = brokenGameCovers[game.game_title] == true
+
+    LaunchedEffect(
+        game.game_title,
+        game.large_image,
+        broken
+    ) {
+        if (cover.isNullOrBlank() || broken) {
+            cover = PurpleCoverEngine.findCover(
+                context,
+                game.game_title
+            )
+        }
+    }
+
+    return cover
 }
