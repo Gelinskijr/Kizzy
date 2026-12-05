@@ -1,5 +1,10 @@
 package com.my.kizzy
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.pm.PackageManager
@@ -52,10 +57,20 @@ class MainActivity : AppCompatActivity() {
                     isHighContrastModeEnabled = LocalDarkTheme.current.isHighContrastModeEnabled,
                     isDynamicColorEnabled = LocalDynamicColorSwitch.current,
                 ) {
+                val showSplash = remember { mutableStateOf(true) }
+
+                Box(modifier = Modifier.fillMaxSize()) {
                     Kizzy(
                         usageAccessStatus = usageAccessStatus,
                         notificationListenerAccess = notificationListenerAccess,
                     )
+
+                    if (showSplash.value) {
+                        PurpleSplash {
+                            showSplash.value = false
+                        }
+                    }
+                }
                 }
             }
         }
