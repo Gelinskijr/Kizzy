@@ -90,18 +90,18 @@ import androidx.compose.ui.Alignment
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-Início divertido(
-    estado: HomeScreenState,
-    verificarAtualizações: () -> Unidade,
-    showBadge: Booleano,
-    recursos: Lista<HomeFeature>,
-    usuário: Usuário?,
-    navegarToProfile: () -> Unidade,
+fun Home(
+    state: HomeScreenState,
+    checkForUpdates: () -> Unit,
+    showBadge: Boolean,
+    features: List<HomeFeature>,
+    user: User?,
+    navigateToProfile: () -> Unit,
     navigateToStyleAndAppearance: () -> Unit,
-    navegarParaIdiomas: () -> Unidade,
-    navigateToAbout: () -> Unidade,
-    navigateToRpcSettings: () -> Unidade,
-    navigateToLogsScreen: () -> Unidade,
+    navigateToLanguages: () -> Unit,
+    navigateToAbout: () -> Unit,
+    navigateToRpcSettings: () -> Unit,
+    navigateToLogsScreen: () -> Unit,
 ) {
     val ctx = LocalContext.current
     var homeItems by remember {
