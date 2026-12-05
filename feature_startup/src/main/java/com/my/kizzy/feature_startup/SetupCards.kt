@@ -1,129 +1,176 @@
 /*
- *
- *  ******************************************************************
- *  *  * Copyright (C) 2022
- *  *  * SetupCards.kt is part of Kizzy
- *  *  *  and can not be copied and/or distributed without the express
- *  *  * permission of yzziK(Vaibhav)
- *  *  *****************************************************************
- *
- *
+ * Copyright (C) 2022
+ * SetupCards.kt is part of Kizzy
+ * and can not be copied and/or distributed without the express
+ * permission of yzziK(Vaibhav)
  */
 
 package com.my.kizzy.feature_startup
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.my.kizzy.resources.R
 
 @Composable
 fun SetupCard(
-    title: String = "Title ".repeat(2),
-    description: String = "Description text ".repeat(3),
+    title: String = "Permissão",
+    description: String = "",
     status: Boolean,
     onClick: () -> Unit = {},
 ) {
-    Column(modifier = Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(20.dp))
-        .background(
-            MaterialTheme.colorScheme.inverseOnSurface
-        )
-        .clickable { onClick() }
-        .padding(horizontal = 12.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        with(MaterialTheme) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    maxLines = 1,
-                    style = typography.titleLarge.copy(fontSize = 20.sp).copy(fontWeight = FontWeight.SemiBold),
-                    color = colorScheme.onSecondaryContainer
+    val accent = if (status)
+        Color(0xFF83E4AD)
+    else
+        Color(0xFFB58AFF)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF321D4D),
+                        Color(0xFF20152F)
+                    )
                 )
+            )
+            .border(
+                1.dp,
+                accent.copy(alpha = 0.45f),
+                RoundedCornerShape(18.dp)
+            )
+            .clickable { onClick() }
+            .padding(16.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = 0.12f)),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                    imageVector = if (status)
+                        Icons.Filled.CheckCircle
+                    else
+                        Icons.Filled.Settings,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = colorScheme.primary
+                    tint = accent,
+                    modifier = Modifier.size(24.dp)
                 )
             }
-            Text(
-                text = when (status) {
-                    true -> stringResource(id = R.string.permission_granted)
-                    false -> stringResource(id = R.string.permission_not_granted)
-                },
-                color = colorScheme.primary,
-                style = typography.bodySmall.copy(fontWeight = FontWeight.W500),
-            )
-            Text(
-                text = description,
-                color = colorScheme.onSecondaryContainer,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                style = typography.bodyMedium,
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    color = Color(0xFFEADFFF),
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = if (status)
+                        "● Permissão concedida"
+                    else
+                        "● Toque para configurar",
+                    color = accent,
+                    fontSize = 12.sp
+                )
+            }
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
+                contentDescription = null,
+                tint = accent
             )
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = description,
+            color = Color(0xFFD9C5EE),
+            fontSize = 13.sp,
+            lineHeight = 19.sp
+        )
     }
 }
 
-
 @Composable
 fun SetupCard(
-    title: String = "Title ".repeat(2),
-    description: String = "Description text ".repeat(3),
+    title: String = "Configuração",
+    description: String = "",
     onClick: () -> Unit = {},
 ) {
-    Column(modifier = Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(20.dp))
-        .background(
-            MaterialTheme.colorScheme.inverseOnSurface
-        )
-        .clickable { onClick() }
-        .padding(horizontal = 12.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        with(MaterialTheme) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF321D4D),
+                        Color(0xFF20152F)
+                    )
+                )
+            )
+            .border(
+                1.dp,
+                Color(0xFF7444AA),
+                RoundedCornerShape(18.dp)
+            )
+            .clickable { onClick() }
+            .padding(16.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    maxLines = 1,
-                    style = typography.titleLarge.copy(fontSize = 20.sp).copy(fontWeight = FontWeight.SemiBold),
-                    color = colorScheme.onSecondaryContainer
+                    color = Color(0xFFEADFFF),
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.NavigateNext,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = colorScheme.primary
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = description,
+                    color = Color(0xFFD9C5EE),
+                    fontSize = 13.sp
                 )
             }
-            Text(
-                text = description,
-                color = colorScheme.onSecondaryContainer,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                style = typography.bodyMedium,
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
+                contentDescription = null,
+                tint = Color(0xFFB58AFF)
             )
         }
     }
