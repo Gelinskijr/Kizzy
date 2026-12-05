@@ -78,155 +78,74 @@ val creditsList = listOf(
     Credit("Monet", APACHE_V2, monet)
 )
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Credits(state: CreditScreenState, onBackPressed: () -> Unit) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
-        rememberTopAppBarState(),
-        canScroll = { true })
+fun Credits(
+    state: CreditScreenState,
+    onBackPressed: () -> Unit
+) {
+    val uri = LocalUriHandler.current
 
-    val uriHandler = LocalUriHandler.current
-    fun openUrl(url: String) {
-        uriHandler.openUri(url)
-    }
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = androidx.compose.ui.graphics.Color(0xFF100C19),
         topBar = {
-            LargeTopAppBar(
+            androidx.compose.material3.TopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(id = R.string.credits),
-                        style = MaterialTheme.typography.headlineLarge,
-                    )
+                    Text("Licenças")
                 },
-                navigationIcon = { BackButton { onBackPressed() } },
-                scrollBehavior = scrollBehavior
+                navigationIcon = {
+                    BackButton { onBackPressed() }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = androidx.compose.ui.graphics.Color(0xFF100C19),
+                    titleContentColor = androidx.compose.ui.graphics.Color.White,
+                    navigationIconContentColor = androidx.compose.ui.graphics.Color.White
+                )
             )
         }
-    ) { paddingValues ->
-        LazyColumn(modifier = Modifier.padding(paddingValues)) {
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp)
+        ) {
             item {
-                Subtitle(text = stringResource(id = R.string.design_credits))
+                Text(
+                    text = "PURPLEVISION",
+                    color = androidx.compose.ui.graphics.Color(0xFFC49AFF),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+
+                Text(
+                    text = "Desenvolvido e mantido por AguaMolhada",
+                    color = androidx.compose.ui.graphics.Color(0xFFB4A8C3),
+                    modifier = Modifier.padding(vertical = 12.dp)
+                )
             }
-            items(creditsList) { item: Credit ->
+
+            item {
+                CreditItem(
+                    title = "Based on Kizzy",
+                    description = GPL_V3
+                ) {
+                    uri.openUri("https://github.com/dead8309/Kizzy")
+                }
+            }
+
+            item {
+                Subtitle(text = "Licenças de terceiros")
+            }
+
+            items(creditsList) { item ->
                 CreditItem(
                     title = item.title,
                     description = item.license
                 ) {
-                    openUrl(item.url)
-                }
-            }
-            item {
-                Subtitle(text = stringResource(id = R.string.contributors))
-            }
-            item {
-                when (state) {
-                    is CreditScreenState.Error -> {
-                        Text(
-                            text = state.error + "",
-                            modifier = Modifier
-                                .padding(16.dp, 20.dp),
-                        )
-                    }
-
-                    CreditScreenState.Loading -> {
-                        CircularProgressIndicator(
-                            modifier = Modifier
-                                .padding(16.dp, 20.dp)
-                        )
-                    }
-
-                    is CreditScreenState.LoadingCompleted -> {
-                        // dirty way to enable LazyVerticalGird,
-                        // TODO update this part once compose team release out a better
-                        //  implementation of nested scrolling
-                        val itemsPerRowAccordingToScreenWidth =
-                            floor((LocalConfiguration.current.screenWidthDp.dp / 90).value)
-                        val totalHeightForLazyGrid =
-                            state.contributors.size.div(itemsPerRowAccordingToScreenWidth)
-                                .times((96)).dp
-                        LazyVerticalGrid(
-                            columns = GridCells.Adaptive(90.dp),
-                            modifier = Modifier.height(totalHeightForLazyGrid)
-                        ) {
-                            items(state.contributors) {
-                                ContributorItem(contributor = it)
-                            }
-                        }
-                    }
+                    uri.openUri(item.url)
                 }
             }
         }
     }
-}
-
-@Composable
-fun ContributorItem(contributor: Contributor) {
-    val uriHandler = LocalUriHandler.current
-    val absoluteElevation = LocalAbsoluteTonalElevation.current + 2.dp
-    Box(
-        modifier = Modifier
-            .padding(5.dp)
-            .aspectRatio(ratio = 1f)
-            .clip(RoundedCornerShape(25.dp))
-            .background(MaterialTheme.colorScheme.surfaceColorAtElevation(absoluteElevation))
-            .clickable {
-                uriHandler.openUri(contributor.url)
-            }
-    ) {
-        AsyncImage(
-            model = contributor.avatar,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 5.dp)
-                .size(60.dp)
-                .clip(RoundedCornerShape(26.dp)),
-            contentDescription = contributor.avatar
-        )
-        Text(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 4.dp),
-            text = contributor.name,
-            maxLines = 1,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-@Preview
-@Composable
-fun CreditsPreview() {
-    Credits(
-        state = CreditScreenState.Loading,
-        onBackPressed = {}
-    )
-}
-@Preview
-@Composable
-fun CreditsPreview2() {
-    Credits(
-        state = CreditScreenState.Error(error = "No internet connection"),
-        onBackPressed = {}
-    )
-}
-@Preview
-@Composable
-fun CreditsPreview3() {
-    Credits(
-        state = CreditScreenState.LoadingCompleted(
-            listOf(
-                Contributor(
-                    avatar = "",
-                    name = "aguamolhadarp",
-                    url = "https://discord.gg/malditosshelby"
-                )
-            )
-        ),
-        onBackPressed = {}
-    )
 }
