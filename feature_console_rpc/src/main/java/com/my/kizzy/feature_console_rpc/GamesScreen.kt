@@ -13,6 +13,18 @@
 package com.my.kizzy.feature_console_rpc
 
 import android.content.Intent
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.border
+import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.filled.SportsEsports
+
 import androidx.compose.animation.expandIn
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -93,6 +105,48 @@ fun GamesScreen(
     }
     var searchText by remember { mutableStateOf("") }
 
+    val storage = remember {
+        context.getSharedPreferences(
+            "purple_gaming", 0
+        )
+    }
+
+    var platformFilter by remember {
+        mutableStateOf("Todos")
+    }
+
+    var favorites by remember {
+        mutableStateOf(
+            storage.getStringSet(
+                "favorites", emptySet()
+            )?.toSet() ?: emptySet<String>()
+        )
+    }
+
+    var selectedGame by remember {
+        mutableStateOf<Game?>(null)
+    }
+
+    var onlyFavorites by remember {
+        mutableStateOf(false)
+    }
+
+    fun gameKey(game: Game): String {
+        return game.platform + "|" + game.game_title
+    }
+
+    fun toggleFavorite(game: Game) {
+        val key = gameKey(game)
+        favorites = if (key in favorites)
+            favorites - key
+        else favorites + key
+
+        storage.edit()
+            .putStringSet("favorites", favorites)
+            .apply()
+    }
+
+
     val intent = Intent(context, CustomRpcService::class.java)
     Scaffold(
         Modifier.fillMaxSize(),
@@ -113,7 +167,7 @@ fun GamesScreen(
                         )
                     } else {
                         Text(
-                            text = stringResource(id = R.string.main_consoleRpc),
+                            text = "Purple Gaming",
                             style = MaterialTheme.typography.headlineLarge,
                         )
                     }
@@ -169,10 +223,75 @@ fun GamesScreen(
                             .fillMaxSize()
                             .padding(padding)
                     ) {
+
+                        Column(
+                            modifier = Modifier
+                                .padding(16.dp)
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.linearGradient(
+                                        listOf(
+                                            Color(0xFF382052),
+                                            Color(0xFF171020)
+                                        )
+                                    )
+                                )
+                                .padding(20.dp)
+                        ) {
+                            Icon(
+                                Icons.Filled.SportsEsports,
+                                contentDescription = null,
+                                tint = Color(0xFFC69AFF),
+                                modifier = Modifier.size(38.dp)
+                            )
+
+                            Spacer(Modifier.height(10.dp))
+
+                            Text(
+                                "PURPLE GAMING",
+                                color = Color(0xFFE1CAFF),
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+
+                            Text(
+                                "Seu jogo, sua presença.",
+                                color = Color(0xFFB9A6CD)
+                            )
+
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                if (isConsoleRpcRunning)
+                                    "PRESENÇA ATIVA"
+                                else "PRESENÇA DESATIVADA",
+                                color = if (isConsoleRpcRunning)
+                                    Color(0xFF81D9A1)
+                                else Color(0xFFB9A6CD),
+                                fontSize = 12.sp
+                            )
+
+                            selectedGame?.let { game ->
+                                Spacer(Modifier.height(12.dp))
+                                Text(
+                                    game.game_title,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    game.platform,
+                                    color = Color(0xFFC69AFF)
+                                )
+                            }
+                        }
+
                         SwitchBar(
-                            title = stringResource(id = R.string.enable_console_rpc),
+                            title = "Ativar presença",
                             isChecked = isConsoleRpcRunning
                         ) {
+
+                            if (isConsoleRpcRunning ||
+                                intent.hasExtra("RPC")) {
                             isConsoleRpcRunning = !isConsoleRpcRunning
                             when (isConsoleRpcRunning) {
                                 true -> {
@@ -209,13 +328,98 @@ fun GamesScreen(
                                 )
                             }
                         }
+
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(
+                                    rememberScrollState()
+                                )
+                                .padding(horizontal = 16.dp),
+                            horizontalArrangement =
+                                Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                "Todos",
+                                "Xbox",
+                                "PlayStation",
+                                "PC",
+                                "Nintendo"
+                            ).forEach { platform ->
+                                FilterChip(
+                                    selected = platformFilter == platform,
+                                    onClick = {
+                                        platformFilter = platform
+                                    },
+                                    label = { Text(platform) }
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment =
+                                Alignment.CenterVertically
+                        ) {
+                            Text(
+                                if (onlyFavorites)
+                                    "Meus favoritos"
+                                else "Biblioteca de jogos",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+
+                            Spacer(Modifier.weight(1f))
+
+                            IconButton(
+                                onClick = {
+                                    onlyFavorites = !onlyFavorites
+                                }
+                            ) {
+                                Icon(
+                                    if (onlyFavorites)
+                                        Icons.Filled.Favorite
+                                    else Icons.Outlined.FavoriteBorder,
+                                    contentDescription = "Favoritos",
+                                    tint = Color(0xFFB985F4)
+                                )
+                            }
+                        }
+
+                        val filteredGames = state.games.filter { game ->
+                            val matchesPlatform =
+                                platformFilter == "Todos" ||
+                                game.platform.contains(
+                                    platformFilter,
+                                    ignoreCase = true
+                                ) ||
+                                (platformFilter == "Nintendo" &&
+                                    game.platform.contains(
+                                        "Wii",
+                                        ignoreCase = true
+                                    ))
+
+                            matchesPlatform &&
+                                (!onlyFavorites ||
+                                    gameKey(game) in favorites)
+                        }
+
                         LazyColumn {
-                            items(state.games) { game ->
+                            items(filteredGames) { game ->
                                 SingleChoiceGameItem(
                                     game = game,
-                                    selected = game.game_title == selected
+
+                                    selected = gameKey(game) == selected,
+                                    favorite = gameKey(game) in favorites,
+                                    onFavorite = {
+                                        toggleFavorite(game)
+                                    }
                                 ) { info ->
-                                    selected = game.game_title
+                                    selected = gameKey(info)
+                                    selectedGame = info
                                     val string = Json.encodeToString(
                                         RpcConfig(
                                             name = info.platform,
@@ -246,14 +450,23 @@ fun GamesScreen(
 fun SingleChoiceGameItem(
     game: Game,
     selected: Boolean,
+    favorite: Boolean = false,
+    onFavorite: () -> Unit = {},
     onClick: (game: Game) -> Unit,
 ) {
     ElevatedCard(
         onClick = { onClick(game) },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp)
-            .clip(RoundedCornerShape(25.dp))
+            .padding(horizontal = 16.dp, vertical = 5.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .border(
+                width = 1.dp,
+                color = if (selected)
+                    Color(0xFFB985F4)
+                else Color.Transparent,
+                shape = RoundedCornerShape(18.dp)
+            )
     ) {
         Row(
             modifier = Modifier
@@ -266,6 +479,21 @@ fun SingleChoiceGameItem(
                     .size(80.dp)
                     .clip(RoundedCornerShape(15.dp))
             ) {
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(0xFF392650)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Filled.SportsEsports,
+                        contentDescription = null,
+                        tint = Color(0xFFC69AFF),
+                        modifier = Modifier.size(30.dp)
+                    )
+                }
+
                 AsyncImage(
                     model = game.large_image,
                     modifier = Modifier
@@ -299,20 +527,30 @@ fun SingleChoiceGameItem(
             ) {
                 Text(
                     text = game.game_title,
-                    maxLines = 1,
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
+                    maxLines = 2,
+                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp),
                     color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                     else MaterialTheme.colorScheme.onSurfaceVariant,
+
                     overflow = TextOverflow.Ellipsis
                 )
+                Text(
+                    game.platform,
+                    color = Color(0xFFB985F4),
+                    fontSize = 12.sp
+                )
             }
-            AsyncImage(
-                model = game.small_image,
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape),
-                contentDescription = game.platform
-            )
+
+            IconButton(onClick = onFavorite) {
+                Icon(
+                    if (favorite)
+                        Icons.Filled.Favorite
+                    else Icons.Outlined.FavoriteBorder,
+                    contentDescription = "Favoritar jogo",
+                    tint = Color(0xFFB985F4)
+                )
+            }
+
         }
     }
 }

@@ -52,13 +52,22 @@ class GamesViewModel @Inject constructor(
         getGamesUseCase().onEach { result ->
             when (result) {
                 is Resource.Success -> {
-                    _state.value = GamesState.Success(games = result.data ?: emptyList())
-                    games.addAll(result.data ?: emptyList())
+                    games.clear()
+                    games.addAll(
+                        PurpleGamingCatalog.merge(
+                            result.data ?: emptyList()
+                        )
+                    )
+                    _state.value = GamesState.Success(
+                        games = games.toList()
+                    )
                 }
 
                 is Resource.Error -> {
-                    _state.value = GamesState.Error(
-                        error = result.message ?: context.getString(R.string.unknown_error)
+                    games.clear()
+                    games.addAll(PurpleGamingCatalog.games)
+                    _state.value = GamesState.Success(
+                        games = games.toList()
                     )
                 }
 
@@ -87,10 +96,11 @@ class GamesViewModel @Inject constructor(
     }
 
     private fun searchForGame(query: String) = if (query == "")
-        _state.value = GamesState.Success(games = games)
+        _state.value = GamesState.Success(games = games.toList())
     else {
         val newList = games.filter {
-            it.game_title.contains(query, ignoreCase = true)
+            it.game_title.contains(query, ignoreCase = true) ||
+                it.platform.contains(query, ignoreCase = true)
         }
         _state.value = GamesState.Success(games = newList)
     }
