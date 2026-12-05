@@ -38,6 +38,12 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Alignment
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -73,77 +79,182 @@ fun SettingsDrawer(
     navigateToLogsScreen: () -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
+
     Surface(
         modifier = Modifier
             .fillMaxHeight()
-            .width(300.dp)
+            .width(300.dp),
+        color = Color(0xFF120E1C)
     ) {
         Column(
-            modifier = Modifier.padding(15.dp)
+            modifier = Modifier.padding(16.dp)
         ) {
-            BadgedBox(
-                badge = {
-                    Badge(
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.offset(8.dp, (-8).dp)
-                    ) {
-                        Text(text = BuildConfig.VERSION_NAME)
-                    }
-                },
-                modifier = Modifier.padding(top = 8.dp, bottom = 10.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(vertical = 16.dp)
             ) {
-                Text(  
-                    text = "Purple",
-                    style = MaterialTheme.typography.titleSmall
+                Image(
+                    painter = painterResource(R.drawable.pv_drawer_logo),
+                    contentDescription = "PurpleVision",
+                    modifier = Modifier.size(42.dp)
                 )
+
+                Column(
+                    modifier = Modifier.padding(start = 10.dp)
+                ) {
+                    Text(
+                        text = "PURPLEVISION",
+                        color = Color(0xFFD1ACFF),
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Beyond Your Presence",
+                        color = Color(0xFFADA1BD),
+                        fontSize = 12.sp
+                    )
+                }
             }
+
             LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(5.dp),
-                modifier = Modifier.weight(8f)
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.weight(1f)
             ) {
                 item {
+                    if (user != null) {
+                        ProfileCardSmall(user = user) {
+                            navigateToProfile()
+                        }
+                    } else {
+                        ElevatedCard(
+                            onClick = navigateToProfile,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(18.dp),
+                            colors = CardDefaults.elevatedCardColors(
+                                containerColor = Color(0xFF281B3C)
+                            )
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Person,
+                                    contentDescription = null,
+                                    tint = Color(0xFFC59AFF),
+                                    modifier = Modifier.size(32.dp)
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(start = 10.dp)
+                                ) {
+                                    Text(
+                                        text = "Minha conta",
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp
+                                    )
+                                    Text(
+                                        text = "Conectar ao Discord",
+                                        color = Color(0xFFB5A6C7),
+                                        fontSize = 12.sp
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.Outlined.ChevronRight,
+                                    contentDescription = null,
+                                    tint = Color(0xFFC59AFF)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = "PRINCIPAL",
+                        color = Color(0xFF9F8DB7),
+                        fontSize = 12.sp
+                    )
+                }
+
+                item {
                     SettingsItemCard(
-                        title = stringResource(id = R.string.display),
+                        title = "Personalização",
                         icon = Icons.Outlined.Palette
                     ) {
                         navigateToStyleAndAppearance()
                     }
                 }
+
                 item {
-                    SettingsItemCard(
-                        title = stringResource(R.string.language),
-                        icon = Icons.Outlined.Language,
-                    ) {
-                        navigateToLanguages()
-                    }
+                    HorizontalDivider(
+                        color = Color(0xFF392A4C)
+                    )
                 }
+
+                item {
+                    Text(
+                        text = "PREFERÊNCIAS",
+                        color = Color(0xFF9F8DB7),
+                        fontSize = 12.sp
+                    )
+                }
+
                 item {
                     SettingsItemCard(
-                        title = stringResource(id = R.string.settings),
+                        title = "Configurações",
                         icon = Icons.Outlined.Settings
                     ) {
                         navigateToRpcSettings()
                     }
                 }
-                item {
-                    HorizontalDivider()
-                }
-                item {
-                    Subtitle(
-                        text = stringResource(id = R.string.drawer_subtitle_help),
-                        modifier = Modifier
-                    )
-                }
+
                 item {
                     SettingsItemCard(
-                        title = "Discord",
-                        icon = ImageVector.vectorResource(id = R.drawable.ic_discord)
+                        title = "Idioma",
+                        icon = Icons.Outlined.Language
                     ) {
-                        //Discord Server Link
+                        navigateToLanguages()
+                    }
+                }
+
+                item {
+                    HorizontalDivider(
+                        color = Color(0xFF392A4C)
+                    )
+                }
+
+                item {
+                    Text(
+                        text = "SUPORTE",
+                        color = Color(0xFF9F8DB7),
+                        fontSize = 12.sp
+                    )
+                }
+
+                item {
+                    SettingsItemCard(
+                        title = "Comunidade Discord",
+                        icon = ImageVector.vectorResource(
+                            id = R.drawable.ic_discord
+                        )
+                    ) {
                         uriHandler.openUri(chips.first().url)
                     }
                 }
+
+                item {
+                    SettingsItemCard(
+                        title = "Sobre o PurpleVision",
+                        icon = Icons.Outlined.Info
+                    ) {
+                        navigateToAbout()
+                    }
+                }
+
                 item {
                     RequestQsTile(
                         visible = showKizzyQuickieRequestItem,
@@ -151,8 +262,33 @@ fun SettingsDrawer(
                     )
                 }
             }
-            if (user != null) {
-                ProfileCardSmall(user = user) { navigateToProfile() }
+
+            HorizontalDivider(
+                color = Color(0xFF392A4C)
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "PURPLEVISION v" + BuildConfig.VERSION_NAME,
+                    color = Color(0xFFC59AFF),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "By AguaMolhada",
+                    color = Color(0xFF9F8DB7),
+                    fontSize = 11.sp
+                )
+                Text(
+                    text = "Based on Kizzy",
+                    color = Color(0xFF9F8DB7),
+                    fontSize = 10.sp
+                )
             }
         }
     }
@@ -191,7 +327,7 @@ fun SettingsItemCard(
             Text(
                 text = title,
                 maxLines = 1,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp)
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp)
                     .copy(fontWeight = FontWeight.SemiBold),
             )
         },
@@ -201,7 +337,7 @@ fun SettingsItemCard(
                 contentDescription = title,
                 modifier = Modifier
                     .padding(end = 5.dp)
-                    .size(28.dp)
+                    .size(23.dp)
             )
         },
         selected = selected,
@@ -244,7 +380,7 @@ fun ProfileCardSmall(
                     buildAnnotatedString {
                         withStyle(
                             style = MaterialTheme.typography.titleLarge.copy(
-                                fontSize = 20.sp,
+                                fontSize = 16.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 textAlign = TextAlign.Left
                             ).toSpanStyle()
