@@ -11,14 +11,14 @@ object PurpleSound {
     private val loaded = mutableSetOf<Int>()
 
     var enabled = true
-    var volume = 0.35f
+    var volume = 0.85f
 
     fun init(context: Context) {
         if (pool != null) return
 
         val attributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
 
         val player = SoundPool.Builder()
