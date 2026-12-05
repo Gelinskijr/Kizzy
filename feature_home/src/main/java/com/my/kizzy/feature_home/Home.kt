@@ -166,7 +166,7 @@ fun Home(
     },
                     navigationIcon = {
                         IconButton(
-                            onClick = { scope.launch { drawerState.open() } },
+                            onClick = { com.my.kizzy.ui.components.PurpleAudio.click(); scope.launch { drawerState.open() } },
                         ) {
                             Icon(
                                 Icons.Outlined.Menu, Icons.Outlined.Menu.name,
@@ -175,7 +175,7 @@ fun Home(
                     },
                 actions = {
                         Spacer(modifier = Modifier.width(8.dp))
-                        IconButton(onClick = { navigateToProfile() }) {
+                        IconButton(onClick = { com.my.kizzy.ui.components.PurpleAudio.click(); navigateToProfile() }) {
                             if (user != null) {
                                 AsyncImage(
                                     model = user.getAvatarImage(),

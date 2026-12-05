@@ -35,7 +35,7 @@ fun SettingItem(
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier.clickable { onClick() }
+        modifier = Modifier.clickable { PurpleAudio.click(); onClick() }
     ) {
         Row(
             modifier = modifier,
@@ -82,7 +82,7 @@ fun CreditItem(
     onClick: () -> Unit = {},
 ) {
     Surface(
-        modifier = if (enabled) Modifier.clickable { onClick() } else Modifier
+        modifier = if (enabled) Modifier.clickable { PurpleAudio.click(); onClick() } else Modifier
     ) {
         Row(
             modifier = Modifier

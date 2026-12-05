@@ -127,7 +127,7 @@ fun SettingsDrawer(
                         }
                     } else {
                         ElevatedCard(
-                            onClick = navigateToProfile,
+                            onClick = { com.my.kizzy.ui.components.PurpleAudio.click(); navigateToProfile() },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(18.dp),
                             colors = CardDefaults.elevatedCardColors(
@@ -341,7 +341,7 @@ fun SettingsItemCard(
             )
         },
         selected = selected,
-        onClick = { onClick() }
+        onClick = { com.my.kizzy.ui.components.PurpleAudio.click(); onClick() }
     )
 }
 
@@ -357,7 +357,7 @@ fun ProfileCardSmall(
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer
         ),
-        onClick = navigateToProfile
+        onClick = { com.my.kizzy.ui.components.PurpleAudio.click(); navigateToProfile() }
     ) {
         Row(
             modifier = Modifier

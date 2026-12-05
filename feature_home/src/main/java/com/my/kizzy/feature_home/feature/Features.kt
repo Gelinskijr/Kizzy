@@ -121,7 +121,7 @@ fun Features(
                                 brush
                             }
                         )
-                        .clickable { homeItems[i].route?.let { homeItems[i].onClick(it) } }) {
+                        .clickable { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
                         Column(
                             Modifier
                                 .fillMaxSize()
@@ -174,7 +174,7 @@ fun Features(
                                         checked = homeItems[i].isChecked,
                                         modifier = Modifier,
                                         onClick = {
-                                            homeItems[i].onCheckedChange(!homeItems[i].isChecked)
+                                            com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onCheckedChange(!homeItems[i].isChecked)
                                             onValueUpdate(i)
                                         }
                                     )
@@ -207,7 +207,7 @@ fun Features(
                             brush
                         }
                     )
-                    .clickable { homeItems[i].route?.let { homeItems[i].onClick(it) } }) {
+                    .clickable { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
                     Column(
                         Modifier
                             .fillMaxSize()
@@ -262,7 +262,7 @@ fun Features(
                                     checked = homeItems[i].isChecked,
                                     modifier = Modifier,
                                     onClick = {
-                                        homeItems[i].onCheckedChange(!homeItems[i].isChecked)
+                                        com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onCheckedChange(!homeItems[i].isChecked)
                                         onValueUpdate(i)
                                     }
                                 )
