@@ -108,7 +108,7 @@ fun MediaRPC(
             LargeTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(id = R.string.main_mediaRpc),
+                        text = "Purple Music",
                         style = MaterialTheme.typography.headlineLarge,
                     )
                 },
@@ -150,7 +150,7 @@ fun MediaRPC(
                 }
             }
             SwitchBar(
-                title = stringResource(id = R.string.enable_mediaRpc),
+                title = "Ativar Purple Music",
                 isChecked = mediaRpcRunning,
                 enabled = hasNotificationAccess
             ) {
@@ -167,6 +167,22 @@ fun MediaRPC(
                 }
             }
             LazyColumn {
+                item {
+                    PurpleMusicPreview(
+                        hasNotificationAccess =
+                            hasNotificationAccess
+                    )
+                }
+
+                item {
+                    Subtitle(
+                        text = "PERSONALIZAÇÃO DA ATIVIDADE",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(15.dp, 12.dp)
+                    )
+                }
+
                 item {
                     PreferenceSwitch(
                         title = stringResource(id = R.string.enable_artist_name),
@@ -237,7 +253,7 @@ fun MediaRPC(
                 }
                 item {
                     PreferenceSwitch(
-                        title = stringResource(id = R.string.show_song_as_title),
+                        title = "Música como título",
                         icon = Icons.Default.PlaylistAddCircle,
                         isChecked = showSongAsTitle,
                     ) {
@@ -247,7 +263,7 @@ fun MediaRPC(
                 }
                 item {
                     Subtitle(
-                        text = "Apps",
+                        text = "Aplicativos compatíveis",
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(15.dp, 8.dp)
