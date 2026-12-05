@@ -48,6 +48,7 @@ android {
     }
 }
 dependencies {
+    implementation(project(":common:components"))
     implementation (projects.domain)
     implementation (projects.theme)
     implementation (projects.featureStartup)
