@@ -1,10 +1,10 @@
 plugins {
-    id ("kizzy.android.library")
-    id ("kizzy.android.library.compose")
+    id ("purplevision.android.library")
+    id ("purplevision.android.library.compose")
 }
 
 android {
-    namespace = "com.my.kizzy.ui.theme"
+    namespace = "com.my.purplevision.ui.theme"
 }
 
 dependencies {

@@ -1,11 +1,11 @@
 plugins {
-    id ("kizzy.android.library")
-    id ("kizzy.android.library.compose")
-    id ("kizzy.android.feature")
+    id ("purplevision.android.library")
+    id ("purplevision.android.library.compose")
+    id ("purplevision.android.feature")
 }
 
 android {
-    namespace = "com.my.kizzy.feature_settings"
+    namespace = "com.my.purplevision.feature_settings"
 
     defaultConfig {
         buildConfigField("String","VERSION_NAME", "\"${libs.versions.version.name.get()}\"")

@@ -21,27 +21,27 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplicationCompose") {
-            id = "kizzy.android.application.compose"
+            id = "purplevision.android.application.compose"
             implementationClass = "AndroidApplicationComposePlugin"
         }
         register("androidApplication") {
-            id = "kizzy.android.application"
+            id = "purplevision.android.application"
             implementationClass = "AndroidApplicationPlugin"
         }
         register("androidLibraryCompose") {
-            id = "kizzy.android.library.compose"
+            id = "purplevision.android.library.compose"
             implementationClass = "AndroidLibraryComposePlugin"
         }
         register("androidLibrary") {
-            id = "kizzy.android.library"
+            id = "purplevision.android.library"
             implementationClass = "AndroidLibraryPlugin"
         }
         register("androidFeature") {
-            id = "kizzy.android.feature"
+            id = "purplevision.android.feature"
             implementationClass = "AndroidFeaturePlugin"
         }
         register("androidHilt") {
-            id = "kizzy.android.hilt"
+            id = "purplevision.android.hilt"
             implementationClass = "AndroidHiltPlugin"
         }
     }

@@ -1,12 +1,12 @@
 plugins {
-    id ("kizzy.android.library")
-    id ("kizzy.android.library.compose")
-    id ("kizzy.android.feature")
-    id ("kizzy.android.hilt")
+    id ("purplevision.android.library")
+    id ("purplevision.android.library.compose")
+    id ("purplevision.android.feature")
+    id ("purplevision.android.hilt")
 }
 
 android {
-    namespace = "com.my.kizzy.feature_logs"
+    namespace = "com.my.purplevision.feature_logs"
 }
 
 dependencies {

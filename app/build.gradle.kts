@@ -1,16 +1,16 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-    id("kizzy.android.application")
-    id("kizzy.android.application.compose")
-    id("kizzy.android.hilt")
+    id("purplevision.android.application")
+    id("purplevision.android.application.compose")
+    id("purplevision.android.hilt")
 }
 
 android {
-    namespace = "com.my.kizzy"
+    namespace = "com.my.purplevision"
 
     defaultConfig {
-        applicationId = "com.my.kizzy"
+        applicationId = "com.my.purplevision"
         versionCode = libs.versions.version.code.get().toInt()
         versionName = libs.versions.version.name.get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

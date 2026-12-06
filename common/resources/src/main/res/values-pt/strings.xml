@@ -104,7 +104,7 @@
     <string name="hide_on_pause">Esconder TMS ao pausar</string>
     <string name="idling_notification">Ausente…</string>
     <string name="main_appDetection">Detecção de App</string>
-    <string name="main_appDetection_details">O Kizzy te permite compartilhar sua atividade atual no Discord detectando qual app você está usando no seu dispositivo.</string>
+    <string name="main_appDetection_details">O PurpleVision te permite compartilhar sua atividade atual no Discord detectando qual app você está usando no seu dispositivo.</string>
     <string name="main_mediaRpc">TMS de Mídia</string>
     <string name="main_mediaRpc_details">O Purple te permite compartilhar sua atividade de mídia atual no Discord, como a música ou o vídeo que você está atualmente ouvindo ou assistindo.</string>
     <string name="main_customRpc">TMS Personalizada.</string>
