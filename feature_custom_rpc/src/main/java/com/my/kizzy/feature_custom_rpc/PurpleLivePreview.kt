@@ -45,7 +45,10 @@ private fun formatDuration(ms: Long): String {
 }
 
 @Composable
-internal fun PurpleLivePreview(rpc: RpcConfig) {
+fun PurpleLivePreview(
+    rpc: RpcConfig,
+    previewTitle: String = "PURPLE LIVE"
+) {
 
     var now by remember {
         mutableStateOf(System.currentTimeMillis())
@@ -76,7 +79,7 @@ internal fun PurpleLivePreview(rpc: RpcConfig) {
             .padding(12.dp),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF21172F)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
         Column(
@@ -85,7 +88,7 @@ internal fun PurpleLivePreview(rpc: RpcConfig) {
         ) {
 
             Text(
-                "PURPLE LIVE",
+                previewTitle,
                 color = purple,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,

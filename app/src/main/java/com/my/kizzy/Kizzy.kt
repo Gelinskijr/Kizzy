@@ -12,6 +12,7 @@
 
 package com.my.kizzy
 
+import com.my.kizzy.feature_console_rpc.StudioViewModel
 import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.activity.ComponentActivity
@@ -205,7 +206,9 @@ internal fun ComponentActivity.Kizzy(
                 }
             }
             animatedComposable(Routes.CONSOLE_RPC) {
+                val studioViewModel by viewModels<StudioViewModel>()
                 PurpleStudio(
+                    viewModel = studioViewModel,
                     onBackPressed = {
                         navController.popBackStack()
                     }

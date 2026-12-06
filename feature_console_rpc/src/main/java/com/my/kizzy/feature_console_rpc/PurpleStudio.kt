@@ -1,5 +1,14 @@
 package com.my.kizzy.feature_console_rpc
 
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
+import com.my.kizzy.feature_custom_rpc.PurpleLivePreview
+import com.my.kizzy.feature_custom_rpc.components.ImagePicker
+import com.my.kizzy.data.utils.uriToFile
+
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -40,49 +49,10 @@ private val studioJson = Json {
     ignoreUnknownKeys = true
 }
 
-private val studioTemplates = listOf(
-    RpcConfig(
-        name = "Distrito Roleplay",
-        details = "Patrulhando Los Santos",
-        state = "Em serviço",
-        type = "0",
-        status = "online"
-    ),
-    RpcConfig(
-        name = "Spotify",
-        details = "Curtindo minhas músicas",
-        type = "2",
-        status = "online"
-    ),
-    RpcConfig(
-        name = "Netflix",
-        details = "Assistindo uma série",
-        type = "3",
-        status = "online"
-    ),
-    RpcConfig(
-        name = "YouTube",
-        details = "Assistindo vídeos",
-        type = "3",
-        status = "online"
-    ),
-    RpcConfig(
-        name = "Grand Theft Auto V",
-        details = "Explorando Los Santos",
-        type = "0",
-        status = "online"
-    ),
-    RpcConfig(
-        name = "Visual Studio Code",
-        details = "Desenvolvendo um projeto",
-        type = "0",
-        status = "online"
-    )
-)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PurpleStudio(
+    viewModel: StudioViewModel,
     onBackPressed: () -> Unit
 ) {
     val context = LocalContext.current
@@ -118,11 +88,7 @@ fun PurpleStudio(
         mutableStateOf<StudioCreation?>(null)
     }
 
-    var templates by remember {
-        mutableStateOf(false)
-    }
-
-    val purple = Color(0xFFC69AFF)
+    val purple = MaterialTheme.colorScheme.primary
 
     fun save(creation: StudioCreation) {
         runCatching {
@@ -148,7 +114,9 @@ fun PurpleStudio(
     fun activate(config: RpcConfig) {
         val rpc = config.copy(
             timestampsStart =
-                System.currentTimeMillis().toString(),
+                if (config.timestampsStart.isNotBlank())
+                    System.currentTimeMillis().toString()
+                else "",
             timestampsStop = ""
         )
 
@@ -181,6 +149,18 @@ fun PurpleStudio(
         ).show()
     }
 
+    editor?.let { creation ->
+        StudioEditor(
+            config = creation.config,
+            viewModel = viewModel,
+            onDismiss = { editor = null },
+            onSave = {
+                save(creation.copy(config = it))
+            }
+        )
+        return
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -206,8 +186,8 @@ fun PurpleStudio(
                         .background(
                             Brush.linearGradient(
                                 listOf(
-                                    Color(0xFF42265E),
-                                    Color(0xFF191020)
+                                    MaterialTheme.colorScheme.primaryContainer,
+                                    MaterialTheme.colorScheme.surface
                                 )
                             ),
                             RoundedCornerShape(24.dp)
@@ -222,7 +202,7 @@ fun PurpleStudio(
 
                     Text(
                         "Create beyond limits.",
-                        color = Color(0xFFB9A6CD)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Spacer(Modifier.height(20.dp))
@@ -243,17 +223,7 @@ fun PurpleStudio(
                             )
                         }
 
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                studioTemplates.size.toString(),
-                                color = Color.White,
-                                fontSize = 30.sp
-                            )
-                            Text(
-                                "Modelos prontos",
-                                color = purple
-                            )
-                        }
+
                     }
 
                     Spacer(Modifier.height(16.dp))
@@ -277,59 +247,10 @@ fun PurpleStudio(
                 }
             }
 
-            item {
-                Row(
-                    horizontalArrangement =
-                        Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = !templates,
-                        onClick = { templates = false },
-                        label = { Text("Minha biblioteca") }
-                    )
-
-                    FilterChip(
-                        selected = templates,
-                        onClick = { templates = true },
-                        label = { Text("Modelos") }
-                    )
-                }
-            }
-
-            if (templates) {
-                items(studioTemplates) { config ->
-                    ElevatedCard(
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text(
-                                config.name,
-                                style = MaterialTheme
-                                    .typography.titleLarge
-                            )
-
-                            Text(config.details)
-
-                            Spacer(Modifier.height(8.dp))
-
-                            OutlinedButton(
-                                onClick = {
-                                    editor = StudioCreation(
-                                        UUID.randomUUID().toString(),
-                                        config
-                                    )
-                                }
-                            ) {
-                                Text("Personalizar modelo")
-                            }
-                        }
-                    }
-                }
-            } else {
                 if (creations.isEmpty()) {
                     item {
                         Text(
-                            "Nenhuma criação salva. Crie sua primeira presença ou escolha um modelo."
+                            "Nenhuma criação salva. Crie sua primeira presença!"
                         )
                     }
                 }
@@ -396,7 +317,6 @@ fun PurpleStudio(
                         }
                     }
                 }
-            }
 
             item {
                 OutlinedButton(
@@ -414,16 +334,6 @@ fun PurpleStudio(
                 }
             }
         }
-    }
-
-    editor?.let { creation ->
-        StudioEditor(
-            config = creation.config,
-            onDismiss = { editor = null },
-            onSave = {
-                save(creation.copy(config = it))
-            }
-        )
     }
 
     deleting?.let { creation ->
@@ -457,121 +367,345 @@ fun PurpleStudio(
     }
 }
 
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StudioEditor(
     config: RpcConfig,
+    viewModel: StudioViewModel,
     onDismiss: () -> Unit,
     onSave: (RpcConfig) -> Unit
 ) {
+    val context = LocalContext.current
+
     var rpc by remember {
         mutableStateOf(config)
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Studio Editor") },
-        text = {
-            LazyColumn(
-                modifier = Modifier.heightIn(max = 440.dp),
-                verticalArrangement =
-                    Arrangement.spacedBy(10.dp)
-            ) {
-                item {
-                    ElevatedCard {
-                        Column(
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(14.dp)
-                        ) {
-                            Text(
-                                "PRÉVIA DA PRESENÇA",
-                                color = Color(0xFFB985F4),
-                                fontSize = 11.sp
+    var picker by remember {
+        mutableStateOf(0)
+    }
+
+    var uploading by remember {
+        mutableStateOf(false)
+    }
+
+    var timer by remember {
+        mutableStateOf(config.timestampsStart.isNotBlank() || config.name.isBlank())
+    }
+
+    val previewStart = remember {
+        System.currentTimeMillis().toString()
+    }
+
+    BackHandler {
+        if (!uploading) onDismiss()
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Studio Editor") },
+                navigationIcon = {
+                    BackButton {
+                        if (!uploading) onDismiss()
+                    }
+                },
+                actions = {
+                    TextButton(
+                        enabled = rpc.name.isNotBlank() && !uploading,
+                        onClick = {
+                            onSave(
+                                rpc.copy(
+                                    timestampsStart =
+                                        if (timer) previewStart else "",
+                                    timestampsStop = ""
+                                )
                             )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                rpc.name.ifBlank {
-                                    "Nome da atividade"
-                                }
-                            )
-                            Text(rpc.details)
-                            Text(rpc.state)
                         }
+                    ) {
+                        Text("Salvar")
                     }
                 }
+            )
+        }
+    ) { padding ->
 
-                item {
-                    OutlinedTextField(
-                        value = rpc.name,
-                        onValueChange = {
-                            rpc = rpc.copy(name = it)
-                        },
-                        label = { Text("Nome") }
-                    )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+
+            PurpleLivePreview(
+                rpc = rpc.copy(
+                    timestampsStart =
+                        if (timer) previewStart else "",
+                    timestampsStop = ""
+                ),
+                previewTitle = "STUDIO LIVE PREVIEW"
+            )
+
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+
+                StudioSection("Informações da atividade")
+
+                StudioField("Nome da atividade", rpc.name) {
+                    rpc = rpc.copy(name = it)
                 }
 
-                item {
-                    OutlinedTextField(
-                        value = rpc.details,
-                        onValueChange = {
-                            rpc = rpc.copy(details = it)
-                        },
-                        label = { Text("Detalhes") }
-                    )
+                StudioField("Detalhes", rpc.details) {
+                    rpc = rpc.copy(details = it)
                 }
 
-                item {
-                    OutlinedTextField(
-                        value = rpc.state,
-                        onValueChange = {
-                            rpc = rpc.copy(state = it)
-                        },
-                        label = { Text("Estado") }
-                    )
+                StudioField("Estado", rpc.state) {
+                    rpc = rpc.copy(state = it)
                 }
 
-                item {
-                    OutlinedTextField(
-                        value = rpc.largeImg,
-                        onValueChange = {
-                            rpc = rpc.copy(largeImg = it)
-                        },
-                        label = { Text("URL da imagem") }
-                    )
-                }
+                StudioSection("Tipo de atividade")
 
-                item {
-                    Text("Tipo de atividade")
-
-                    listOf(
+                StudioOptions(
+                    options = listOf(
                         "Jogando" to "0",
+                        "Transmitindo" to "1",
                         "Ouvindo" to "2",
                         "Assistindo" to "3",
                         "Competindo" to "5"
-                    ).forEach { (label, value) ->
-                        FilterChip(
-                            selected = rpc.type == value,
-                            onClick = {
-                                rpc = rpc.copy(type = value)
-                            },
-                            label = { Text(label) }
-                        )
+                    ),
+                    selected = rpc.type
+                ) {
+                    rpc = rpc.copy(type = it)
+                }
+
+                if (rpc.type == "1") {
+                    StudioField("URL da transmissão", rpc.url) {
+                        rpc = rpc.copy(url = it)
                     }
                 }
-            }
-        },
-        confirmButton = {
-            Button(
-                enabled = rpc.name.isNotBlank(),
-                onClick = { onSave(rpc) }
-            ) {
-                Text("Salvar criação")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancelar")
+
+                StudioSection("Imagens e mídia")
+
+                StudioField("URL da imagem principal", rpc.largeImg) {
+                    rpc = rpc.copy(largeImg = it)
+                }
+
+                OutlinedButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !uploading,
+                    onClick = { picker = 1 }
+                ) {
+                    Text("Selecionar imagem principal")
+                }
+
+                StudioField("Texto da imagem principal", rpc.largeText) {
+                    rpc = rpc.copy(largeText = it)
+                }
+
+                StudioField("URL da imagem secundária", rpc.smallImg) {
+                    rpc = rpc.copy(smallImg = it)
+                }
+
+                OutlinedButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !uploading,
+                    onClick = { picker = 2 }
+                ) {
+                    Text("Selecionar imagem secundária")
+                }
+
+                StudioField("Texto da imagem secundária", rpc.smallText) {
+                    rpc = rpc.copy(smallText = it)
+                }
+
+                StudioSection("Botões personalizados")
+
+                StudioField("Nome do botão 1", rpc.button1) {
+                    rpc = rpc.copy(button1 = it)
+                }
+
+                StudioField("Link do botão 1", rpc.button1link) {
+                    rpc = rpc.copy(button1link = it)
+                }
+
+                StudioField("Nome do botão 2", rpc.button2) {
+                    rpc = rpc.copy(button2 = it)
+                }
+
+                StudioField("Link do botão 2", rpc.button2link) {
+                    rpc = rpc.copy(button2link = it)
+                }
+
+                StudioSection("Status")
+
+                StudioOptions(
+                    options = listOf(
+                        "Online" to "online",
+                        "Ausente" to "idle",
+                        "Ocupado" to "dnd",
+                        "Invisível" to "invisible"
+                    ),
+                    selected = rpc.status
+                ) {
+                    rpc = rpc.copy(status = it)
+                }
+
+                StudioSection("Plataforma")
+
+                StudioOptions(
+                    options = listOf(
+                        "Padrão" to "",
+                        "Android" to "android",
+                        "PC" to "desktop",
+                        "Xbox" to "xbox",
+                        "PS4" to "ps4",
+                        "PS5" to "ps5",
+                        "iOS" to "ios"
+                    ),
+                    selected = rpc.platform
+                ) {
+                    rpc = rpc.copy(platform = it)
+                }
+
+                StudioSection("Temporizador")
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Tempo decorrido")
+                        Text(
+                            "Exibir duração da atividade",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+
+                    Switch(
+                        checked = timer,
+                        onCheckedChange = { timer = it }
+                    )
+                }
+
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = rpc.name.isNotBlank() && !uploading,
+                    onClick = {
+                        onSave(
+                            rpc.copy(
+                                timestampsStart =
+                                    if (timer) previewStart else "",
+                                timestampsStop = ""
+                            )
+                        )
+                    }
+                ) {
+                    Text("Salvar criação")
+                }
             }
         }
+    }
+
+    ImagePicker(
+        visible = picker != 0,
+        onDismiss = {
+            if (!uploading) picker = 0
+        },
+        showProgress = uploading
+    ) { uri ->
+        if (!uploading) {
+            val target = picker
+            uploading = true
+
+            runCatching {
+                context.uriToFile(uri)
+            }.onSuccess { file ->
+
+                viewModel.upload(file) { result ->
+                    uploading = false
+
+                    if (result != null) {
+                        rpc = if (target == 1) {
+                            rpc.copy(largeImg = result)
+                        } else {
+                            rpc.copy(smallImg = result)
+                        }
+
+                        picker = 0
+                    } else {
+                        Toast.makeText(
+                            context,
+                            "Falha no upload. Tente novamente.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+            }.onFailure {
+                uploading = false
+
+                Toast.makeText(
+                    context,
+                    "Não foi possível abrir a imagem.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudioSection(title: String) {
+    Spacer(Modifier.height(6.dp))
+
+    Text(
+        title,
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.titleMedium
     )
+
+    Divider()
+}
+
+@Composable
+private fun StudioField(
+    label: String,
+    value: String,
+    onChange: (String) -> Unit
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onChange,
+        label = { Text(label) },
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = true,
+        shape = RoundedCornerShape(16.dp)
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StudioOptions(
+    options: List<Pair<String, String>>,
+    selected: String,
+    onSelected: (String) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        options.forEach { (label, value) ->
+            FilterChip(
+                selected = selected == value,
+                onClick = { onSelected(value) },
+                label = { Text(label) }
+            )
+        }
+    }
 }

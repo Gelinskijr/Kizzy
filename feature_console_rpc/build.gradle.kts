@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.featureCustomRpc)
     implementation (projects.featureRpcBase)
     implementation (libs.material.icons.extended)
     implementation (libs.coil)
