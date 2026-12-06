@@ -13,6 +13,9 @@
 package com.my.kizzy.feature_profile.ui.component
 
 import android.content.Context
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import android.telephony.TelephonyManager
 import android.app.Activity
 import androidx.compose.foundation.layout.padding
@@ -91,10 +94,11 @@ internal fun DiscordLoginButton(
                 }
             },
             colors = ButtonDefaults.elevatedButtonColors(
-                containerColor = DISCORD_GREY,
-                contentColor = Color.White.copy(alpha = 0.8f)
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ),
-            shape = RoundedCornerShape(12.dp)
+            modifier = Modifier.fillMaxWidth().height(58.dp),
+            shape = RoundedCornerShape(18.dp)
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_discord),
@@ -102,7 +106,7 @@ internal fun DiscordLoginButton(
                 contentDescription = "discord_login",
                 modifier = Modifier.padding(end = 5.dp)
             )
-            Text(text = stringResource(id = R.string.login_with_discord))
+            Text(text = "Conectar com Discord")
         }
     }
 }
