@@ -13,24 +13,21 @@
 package com.my.purplevision.feature_profile.ui.user
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.my.purplevision.domain.model.user.User
-import com.my.purplevision.feature_profile.ui.component.Logout
-import com.my.purplevision.feature_profile.ui.component.ProfileCard
+import androidx.compose.ui.unit.sp
+import com.my.purplevision.feature_profile.ui.component.PurpleProfileCard
 import com.my.purplevision.feature_profile.ui.component.ProfileNetworkError
 import com.my.purplevision.preference.Prefs
-import com.my.purplevision.resources.R
 import com.my.purplevision.ui.components.BackButton
 import com.my.purplevision.ui.components.shimmer.AnimatedShimmer
 import com.my.purplevision.ui.components.shimmer.ShimmerProfileCard
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,123 +36,100 @@ fun UserScreen(
     onBackPressed: () -> Unit,
     onLoggedOut: () -> Unit = {}
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val ctx = LocalContext.current
+    var showLogout by remember { mutableStateOf(false) }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        modifier = Modifier
-            .fillMaxSize(),
         topBar = {
-            TopAppBar(title = { },
-                navigationIcon = { BackButton { onBackPressed() } })
+            TopAppBar(
+                title = { Text("Purple Profile") },
+                navigationIcon = {
+                    BackButton { onBackPressed() }
+                }
+            )
         }
     ) { paddingValues ->
-        Box(
+        Column(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(paddingValues)
-                .fillMaxSize(),
-            contentAlignment = Alignment.Center
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             when (state) {
-                is UserState.Error -> {
-                    ProfileNetworkError(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(10.dp)
-                            .align(Alignment.TopCenter),
-                        error = (state.error)
-                    )
-                    ProfileCard(state.user)
-                }
-
                 UserState.Loading -> {
                     AnimatedShimmer {
                         ShimmerProfileCard(brush = it)
                     }
                 }
 
+                is UserState.Error -> {
+                    ProfileNetworkError(
+                        modifier = Modifier.fillMaxWidth(),
+                        error = state.error
+                    )
+                    PurpleProfileCard(state.user)
+                }
+
                 is UserState.LoadingCompleted -> {
-                    ProfileCard(state.user)
-                    Logout(
+                    PurpleProfileCard(state.user)
+
+                    OutlinedButton(
+                        onClick = { showLogout = true },
                         modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(10.dp),
-                        shape = RoundedCornerShape(12.dp)
+                            .fillMaxWidth()
+                            .height(54.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        )
                     ) {
-                        scope.launch {
-                            snackbarHostState.showSnackbar(
-                                message = ctx.getString(R.string.are_you_sure),
-                                actionLabel = ctx.getString(R.string.yes),
-                                duration = SnackbarDuration.Short,
-                                withDismissAction = true
-                            ).run {
-                                when (this) {
-                                    SnackbarResult.ActionPerformed -> {
-                                        Prefs.remove(Prefs.TOKEN)
-                                        Prefs.remove(Prefs.USER_DATA)
-                                        Prefs.remove(Prefs.USER_ID)
-                                        Prefs.remove(Prefs.USER_BIO)
-                                        Prefs.remove(Prefs.USER_NITRO)
-                                        onLoggedOut()
-                                    }
-
-                                    SnackbarResult.Dismissed -> Unit
-                                }
-                            }
-
-                        }
-
+                        Text("Desconectar conta")
                     }
                 }
             }
+
+            Text(
+                "PURPLEVISION • By AguaMolhada",
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp
+            )
+
+            Spacer(Modifier.height(12.dp))
         }
     }
-}
 
-val fakeUser = User(
-    accentColor = null,
-    avatar = null,
-    avatarDecoration = null,
-    badges = null,
-    banner = null,
-    bannerColor = null,
-    discriminator = "3050",
-    id = null,
-    publicFlags = null,
-    username = "yzziK",
-    special = null,
-    verified = false,
-    nitro = true,
-    bio = "Hello 👋"
-)
-@Preview
-@Composable
-fun UserScreenPreview() {
-    UserScreen(
-        state = UserState.Loading,
-        onBackPressed = {},
-    )
-}
-@Preview
-@Composable
-fun UserScreenPreview2() {
-    UserScreen(
-        state = UserState.Error(
-            error = "No Internet Connection",
-            user = fakeUser
-        ),
-        onBackPressed = {}
-    )
-}
-@Preview
-@Composable
-fun UserScreenPreview3() {
-    UserScreen(
-        state = UserState.LoadingCompleted(
-            user = fakeUser
-        ),
-        onBackPressed = {}
-    )
+    if (showLogout) {
+        AlertDialog(
+            onDismissRequest = { showLogout = false },
+            title = { Text("Desconectar conta?") },
+            text = {
+                Text("Você precisará conectar sua conta novamente para utilizar os recursos vinculados ao Discord.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLogout = false
+                        Prefs.remove(Prefs.TOKEN)
+                        Prefs.remove(Prefs.USER_DATA)
+                        Prefs.remove(Prefs.USER_ID)
+                        Prefs.remove(Prefs.USER_BIO)
+                        Prefs.remove(Prefs.USER_NITRO)
+                        onLoggedOut()
+                    }
+                ) {
+                    Text(
+                        "Desconectar",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLogout = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
 }
