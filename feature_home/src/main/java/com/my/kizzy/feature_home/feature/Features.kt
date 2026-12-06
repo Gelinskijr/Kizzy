@@ -14,264 +14,222 @@ package com.my.kizzy.feature_home.feature
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.RichTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberTooltipState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.google.accompanist.flowlayout.FlowMainAxisAlignment
-import com.google.accompanist.flowlayout.FlowRow
-import com.google.accompanist.flowlayout.SizeMode
-import com.my.kizzy.resources.R
+import androidx.compose.ui.unit.sp
 import com.my.kizzy.ui.components.KSwitch
+import com.my.kizzy.ui.components.PurpleAudio
 import com.my.kizzy.ui.components.purpleMotionClick
+import com.my.kizzy.feature_home.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Features(
-    homeItems: List<HomeFeature> = emptyList(), onValueUpdate: (Int) -> Unit
+    homeItems: List<HomeFeature> = emptyList(),
+    onValueUpdate: (Int) -> Unit
 ) {
-    val uriHandler = LocalUriHandler.current
-    val brush = Brush.linearGradient(
-        listOf(
-            MaterialTheme.colorScheme.secondaryContainer,
-            MaterialTheme.colorScheme.secondaryContainer.copy(0.8f),
-            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
-        )
-    )
-    val featureSize = (LocalConfiguration.current.screenWidthDp.dp / 2)
-    FlowRow(
-        mainAxisSize = SizeMode.Expand,
-        mainAxisAlignment = FlowMainAxisAlignment.SpaceBetween
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        for (i in homeItems.indices) {
-            if (homeItems[i].tooltipText.isNotBlank()) {
-                TooltipBox(
-                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                    state = rememberTooltipState(),
-                    tooltip = {
-                        RichTooltip(
-                            title = {
-                                Text(
-                                    homeItems[i].title,
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                            },
-                            text = {
-                                Text(homeItems[i].tooltipText)
-                            },
-                            action = {
-                                TextButton(
-                                    onClick = {
-                                        uriHandler.openUri(homeItems[i].featureDocsLink)
-                                    },
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.learn_more),
-                                    )
-                                }
-                            },
-                        )
-                    },
-                ) {
-                    Box(modifier = Modifier
-                        .size(width = featureSize, height = 135.dp)
-                        .padding(5.dp)
-                        .clip(homeItems[i].shape)
-                        .border(
-                        width = 1.dp,
-                       color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                      shape = homeItems[i].shape
-                            )
-                        .background(
-                            brush = if (homeItems[i].isChecked) {
-                                Brush.linearGradient(
-                                    listOf(
-                                        MaterialTheme.colorScheme.primaryContainer,
-                                        MaterialTheme.colorScheme.primaryContainer.copy(0.8f),
-                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-                                    )
-                                )
-                            } else {
-                                brush
-                            }
-                        )
-                        .purpleMotionClick { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
-                        Column(
-                            Modifier
-                                .fillMaxSize()
-                                .padding(12.dp)
-                        ) {
-                            Icon(
-                                tint = androidx.compose.ui.graphics.Color.Unspecified,
-                                painter = painterResource(id = homeItems[i].icon),
-                                contentDescription = "",
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(5.dp, 0.dp)
-                            )
-                            Text(
-                                text = homeItems[i].title,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.W600),
-                                color = if (homeItems[i].isChecked) MaterialTheme.colorScheme.onPrimaryContainer
-                                else MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.weight(2f)
-                            )
-                            Text(
-    text = when (i) {
-        0 -> "Exiba seus apps"
-        1 -> "Compartilhe suas mídias"
-        2 -> "Crie seu próprio status"
-        3 -> "Mostre o que está jogando"
-        4 -> "Recursos experimentais"
-        5 -> "Futuras atualizações"
-        else -> ""
-    },
-    style = MaterialTheme.typography.bodySmall,
-    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
-)
-                            Row(
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                            ) {
-                                if (homeItems[i].showSwitch) {
-                                    Text(
-                                        text = if (homeItems[i].isChecked) stringResource(id = R.string.android_on)
-                                        else stringResource(id = R.string.android_off),
-                                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.W600),
-                                        color = if (homeItems[i].isChecked) MaterialTheme.colorScheme.onPrimaryContainer
-                                        else MaterialTheme.colorScheme.onSecondaryContainer
-                                    )
-                                    KSwitch(
-                                        checked = homeItems[i].isChecked,
-                                        modifier = Modifier,
-                                        onClick = {
-                                            com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onCheckedChange(!homeItems[i].isChecked)
-                                            onValueUpdate(i)
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            else {
-                Box(modifier = Modifier
-                    .size(width = featureSize, height = 135.dp)
-                    .padding(5.dp)
-                    .clip(homeItems[i].shape)
-                        .border(
-                        width = 1.dp,
-                       color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                      shape = homeItems[i].shape
-                            )
-                    .background(
-                        brush = if (homeItems[i].isChecked) {
-                            Brush.linearGradient(
-                                listOf(
-                                    MaterialTheme.colorScheme.primaryContainer,
-                                    MaterialTheme.colorScheme.primaryContainer.copy(0.8f),
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-                                )
-                            )
-                        } else {
-                            brush
+        homeItems.chunked(2).forEachIndexed { rowIndex, items ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items.forEachIndexed { index, feature ->
+                    PurpleFeatureCard(
+                        feature = feature,
+                        modifier = Modifier.weight(1f),
+                        onToggle = {
+                            PurpleAudio.click()
+                            feature.onCheckedChange(!feature.isChecked)
+                            onValueUpdate(rowIndex * 2 + index)
                         }
                     )
-                    .purpleMotionClick { homeItems[i].route?.let { com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onClick(it) } }) {
-                    Column(
-                        Modifier
-                            .fillMaxSize()
-                            .padding(12.dp)
-                    ) {
-                        Icon(
-                            tint = androidx.compose.ui.graphics.Color.Unspecified,
-                            painter = painterResource(id = homeItems[i].icon),
-                            contentDescription = "",
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(5.dp, 0.dp)
-                        )
-                               Text(
-    text = homeItems[i].title,
-    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.W600),
-    color = if (homeItems[i].isChecked)
-        MaterialTheme.colorScheme.onPrimaryContainer
-    else
-        MaterialTheme.colorScheme.onSecondaryContainer,
-    modifier = Modifier.weight(2f)
-)                      
-                        Text(
-    text = when (i) {
-        0 -> "Exiba seus apps"
-        1 -> "Compartilhe suas mídias"
-        2 -> "Crie seu próprio status"
-        3 -> "Mostre o que está jogando"
-        4 -> "Recursos experimentais"
-        5 -> "Futuras atualizações"
-        else -> ""
-    },
-    style = MaterialTheme.typography.bodySmall,
-    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
-)
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                        ) {
-                            if (homeItems[i].showSwitch) {
-                                Text(
-                                    text = if (homeItems[i].isChecked) stringResource(id = R.string.android_on)
-                                    else stringResource(id = R.string.android_off),
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.W600),
-                                    color = if (homeItems[i].isChecked) MaterialTheme.colorScheme.onPrimaryContainer
-                                    else MaterialTheme.colorScheme.onSecondaryContainer
-                                )
-                                KSwitch(
-                                    checked = homeItems[i].isChecked,
-                                    modifier = Modifier,
-                                    onClick = {
-                                        com.my.kizzy.ui.components.PurpleAudio.click(); homeItems[i].onCheckedChange(!homeItems[i].isChecked)
-                                        onValueUpdate(i)
-                                    }
-                                )
-                            }
-                        }
-                    }
+                }
+
+                if (items.size == 1) {
+                    Spacer(Modifier.weight(1f))
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun PurpleFeatureCard(
+    feature: HomeFeature,
+    modifier: Modifier = Modifier,
+    onToggle: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(22.dp)
+
+    val accent = when (feature.title) {
+        "Purple Music" -> Color(0xFFE99ACB)
+        "Purple Labs" -> Color(0xFFE7BE80)
+        else -> colors.primary
+    }
+
+    val description = when (feature.title) {
+        "Purple Detect" -> "Detecção automática"
+        "Purple Music" -> "Integração musical"
+        "Purple Live" -> "Crie sua presença"
+        "Purple Studio" -> "Suas criações"
+        "Purple Labs" -> "Recursos experimentais"
+        else -> "Futuras novidades"
+    }
+
+    Column(
+        modifier = modifier
+            .height(166.dp)
+            .clip(shape)
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        if (feature.isChecked)
+                            colors.primaryContainer
+                        else
+                            colors.surfaceVariant,
+                        colors.surface
+                    )
+                )
+            )
+            .border(
+                width = 1.dp,
+                color = accent.copy(
+                    alpha = if (feature.isChecked) 0.8f else 0.25f
+                ),
+                shape = shape
+            )
+            .then(
+                if (feature.route != null) {
+                    Modifier.purpleMotionClick {
+                        feature.route?.let {
+                            PurpleAudio.click()
+                            feature.onClick(it)
+                        }
+                    }
+                } else Modifier
+            )
+            .padding(13.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(
+                        accent.copy(alpha = 0.14f),
+                        RoundedCornerShape(13.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(feature.icon),
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(23.dp)
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            if (feature.route != null) {
+                Icon(
+                    painter = painterResource(
+                        R.drawable.ic_purple_arrow
+                    ),
+                    contentDescription = "Abrir",
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(19.dp)
+                )
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        Text(
+            text = feature.title,
+            color = colors.onSurface,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+            maxLines = 1
+        )
+
+        Spacer(Modifier.height(3.dp))
+
+        Text(
+            text = description,
+            color = colors.onSurfaceVariant,
+            fontSize = 11.sp,
+            maxLines = 2
+        )
+
+        Spacer(Modifier.weight(1f))
+
+        if (feature.showSwitch) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .background(
+                            if (feature.isChecked)
+                                Color(0xFF70DB9C)
+                            else
+                                colors.onSurfaceVariant.copy(alpha = 0.5f),
+                            RoundedCornerShape(50)
+                        )
+                )
+
+                Spacer(Modifier.width(5.dp))
+
+                Text(
+                    text = if (feature.isChecked)
+                        "Ativo"
+                    else
+                        "Inativo",
+                    fontSize = 11.sp,
+                    color = if (feature.isChecked)
+                        Color(0xFF70DB9C)
+                    else
+                        colors.onSurfaceVariant
+                )
+
+                Spacer(Modifier.weight(1f))
+
+                KSwitch(
+                    checked = feature.isChecked,
+                    modifier = Modifier,
+                    onClick = onToggle
+                )
+            }
+        } else {
+            Text(
+                text = if (feature.route != null)
+                    "Explorar"
+                else
+                    "Em desenvolvimento",
+                fontSize = 10.sp,
+                color = accent
+            )
         }
     }
 }

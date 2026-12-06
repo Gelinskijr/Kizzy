@@ -300,7 +300,7 @@ fun Home(
                     }
                     ChipSection()
                     Text(
-                        text = stringResource(id = R.string.features),
+                        text = "Seu universo",
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.padding(start = 15.dp)
                     )

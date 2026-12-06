@@ -55,11 +55,11 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, AppDetectionService::class.java))
             },
-            shape = RoundedCornerShape(14.dp),
-            tooltipText = stringResource(id = R.string.main_appDetection_details),
+            shape = RoundedCornerShape(22.dp),
+            tooltipText = "Detecção automática",
             featureDocsLink = ToolTipContent.APP_DETECTION_DOCS_LINK
         ), HomeFeature(
-            title = stringResource(id = R.string.main_mediaRpc),
+            title = "Purple Music",
             icon = R.drawable.ic_media_rpc,
             route = Routes.MEDIA_RPC,
             isChecked = AppUtils.mediaRpcRunning(),
@@ -76,11 +76,11 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, MediaRpcService::class.java))
             },
-            shape = RoundedCornerShape(14.dp),
-            tooltipText = stringResource(id = R.string.main_mediaRpc_details),
+            shape = RoundedCornerShape(22.dp),
+            tooltipText = "Integração musical",
             featureDocsLink = ToolTipContent.MEDIA_RPC_DOCS_LINK
         ), HomeFeature(
-            title = stringResource(id = R.string.main_customRpc),
+            title = "Purple Live",
             icon = R.drawable.ic_rpc_placeholder,
             route = Routes.CUSTOM_RPC,
             isChecked = AppUtils.customRpcRunning(),
@@ -101,9 +101,9 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, CustomRpcService::class.java))
             },
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(22.dp),
             showSwitch = Prefs[Prefs.LAST_RUN_CUSTOM_RPC, ""].isNotEmpty(),
-            tooltipText = stringResource(id = R.string.main_customRpc_details),
+            tooltipText = "Crie sua presença",
             featureDocsLink = ToolTipContent.CUSTOM_RPC_DOCS_LINK
         ), HomeFeature(
             title = "Purple Studio",
@@ -114,13 +114,13 @@ fun homeFeaturesProvider(
                 navigateTo(it)
             },
             onCheckedChange = {},
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(22.dp),
             showSwitch = false,
-            tooltipText = "Crie, personalize e gerencie suas presencas.",
+            tooltipText = "Gerencie suas presenças",
             featureDocsLink = ""
         ),
         HomeFeature(
-            title = stringResource(id = R.string.main_experimentalRpc),
+            title = "Purple Labs",
             icon = R.drawable.ic_dev_rpc,
             route = Routes.EXPERIMENTAL_RPC,
             onClick = { navigateTo(it) },
@@ -134,15 +134,15 @@ fun homeFeaturesProvider(
                 } else
                     ctx.stopService(Intent(ctx, ExperimentalRpc::class.java))
             },
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(22.dp),
             showSwitch = hasUsageAccess.value && hasNotificationAccess.value && userVerified,
-            tooltipText = stringResource(id = R.string.main_experimentalRpc_details),
+            tooltipText = "Recursos experimentais",
             featureDocsLink = ToolTipContent.EXPERIMENTAL_RPC_DOCS_LINK
         ),
         HomeFeature(
             title = stringResource(id = R.string.main_comingSoon),
             icon = R.drawable.ic_info,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(22.dp),
             showSwitch = false
         )
     )
