@@ -12,6 +12,21 @@
 
 package com.my.purplevision.feature_settings.rpc_settings
 
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+
+
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -75,6 +90,7 @@ import kotlinx.serialization.json.Json
 @Composable
 fun RpcSettings(onBackPressed: () -> Boolean) {
     val context = LocalContext.current
+    var showClearCacheDialog by remember { mutableStateOf(false) }
     var isLowResIconsEnabled by remember { mutableStateOf(Prefs[Prefs.RPC_USE_LOW_RES_ICON, false]) }
     var useImgur by remember { mutableStateOf(Prefs[Prefs.USE_IMGUR, false]) }
     var configsDir by remember { mutableStateOf(Prefs[Prefs.CONFIGS_DIRECTORY, ""]) }
@@ -109,21 +125,30 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
     var imgurClientId by remember { mutableStateOf(Prefs[Prefs.IMGUR_CLIENT_ID, Constants.IMGUR_CLIENT_ID]) }
 
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
-        LargeTopAppBar(title = {
+        TopAppBar(title = {
             Text(
-                text = stringResource(id = R.string.settings),
-                style = MaterialTheme.typography.headlineLarge,
+                text = "Purple Control",
+                style = MaterialTheme.typography.titleLarge,
             )
         }, navigationIcon = { BackButton { onBackPressed() } })
     }) { paddingValues ->
-        LazyColumn(modifier = Modifier.padding(paddingValues)) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
             item {
-                Subtitle(text = stringResource(R.string.general_settings))
+                PurpleControlHeader()
+            }
+            item {
+                PurpleControlSection("PERSONALIZAÇÃO")
             }
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 item {
-                    SettingItem(
-                        title = stringResource(id = R.string.configs_directory),
+                    PurpleControlItem(
+                        title = "Armazenamento",
                         description = configsDir.ifEmpty { stringResource(id = R.string.custom_rpc_directory) },
                         icon = Icons.Default.Storage,
                     ) {
@@ -132,9 +157,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 }
             }
             item {
-                PreferenceSwitch(
-                    title = stringResource(id = R.string.use_custom_buttons),
-                    description = stringResource(id = R.string.use_custom_buttons_desc),
+                PurpleControlSwitch(
+                    title = "Botões personalizados",
+                    description = "Exiba seus próprios botões nas atividades.",
                     icon = Icons.Default.Tune,
                     isChecked = useButtonConfigs,
                 ) {
@@ -144,9 +169,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
             }
             item {
                 AnimatedVisibility(visible = useButtonConfigs) {
-                    SettingItem(
-                        title = stringResource(R.string.rpc_buttons),
-                        description = stringResource(id = R.string.rpc_settings_button_configs),
+                    PurpleControlItem(
+                        title = "Configurar botões",
+                        description = "Edite os textos e links dos botões.",
                         icon = Icons.Default.SmartButton
                     ) {
                         showButtonsConfigDialog = true
@@ -154,9 +179,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 }
             }
             item {
-                SettingItem(
-                    title = stringResource(id = R.string.custom_activity_type),
-                    description = stringResource(id = R.string.custom_activity_type_desc),
+                PurpleControlItem(
+                    title = "Tipo de atividade",
+                    description = "Personalize o tipo de presença no Discord.",
                     icon = Icons.Default.Code
                 ) {
                     showActivityTypeDialog = true
@@ -164,18 +189,18 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
 
             }
             item {
-                SettingItem(
-                    title = stringResource(id = R.string.custom_activity_status),
-                    description = stringResource(id = R.string.custom_activity_status_desc),
+                PurpleControlItem(
+                    title = "Status da atividade",
+                    description = "Defina seu status personalizado.",
                     icon = Icons.Default.DoNotDisturbOn
                 ) {
                     showActivityStatusDialog = true
                 }
             }
             item {
-                PreferenceSwitch(
-                    title = stringResource(R.string.set_previous_run_config_in_custom_rpc),
-                    description = stringResource(R.string.set_previous_run_config_in_custom_rpc_desc),
+                PurpleControlSwitch(
+                    title = "Restaurar última presença",
+                    description = "Recupere sua última configuração no Purple Live.",
                     icon = Icons.Default.Cached,
                     isChecked = setLastRunRpcConfigOption
                 ) {
@@ -184,9 +209,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 }
             }
             item {
-                SettingItem(
-                    title = stringResource(id = R.string.custom_application_id),
-                    description = stringResource(id = R.string.custom_application_id_desc),
+                PurpleControlItem(
+                    title = "Application ID",
+                    description = "Utilize um identificador personalizado.",
                     icon = Icons.Default.Pin
                 ) {
                     showApplicationIdDialog = true
@@ -194,12 +219,12 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
 
             }
             item {
-                Subtitle(text = stringResource(id = R.string.advance_settings))
+                PurpleControlSection("CONFIGURAÇÕES AVANÇADAS")
             }
             item {
-                PreferenceSwitch(
-                    title = stringResource(id = R.string.use_imgur),
-                    description = stringResource(id = R.string.use_imgur_desc),
+                PurpleControlSwitch(
+                    title = "Proxy de imagens",
+                    description = "Utilize o Imgur como alternativa.",
                     icon = Icons.Default.Image,
                     isChecked = useImgur
                 ) {
@@ -209,9 +234,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
             }
             item {
                 AnimatedVisibility(visible = useImgur) {
-                    SettingItem(
-                        title = stringResource(id = R.string.set_imgur_client_id),
-                        description = stringResource(id = R.string.set_imgur_client_id_desc),
+                    PurpleControlItem(
+                        title = "Imgur Client ID",
+                        description = "Configure seu identificador do Imgur.",
                         icon = Icons.Default.Code
                     ) {
                         showImgurClientIdDialog = true
@@ -219,9 +244,9 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 }
             }
             item {
-                PreferenceSwitch(
-                    title = stringResource(id = R.string.use_low_res_icon),
-                    description = stringResource(id = R.string.use_low_res_icon_desc),
+                PurpleControlSwitch(
+                    title = "Modo econômico",
+                    description = "Reduza a resolução dos ícones das atividades.",
                     icon = Icons.Default.HighQuality,
                     isChecked = isLowResIconsEnabled,
                 ) {
@@ -230,17 +255,54 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 }
             }
             item {
-                SettingItem(
-                    title = stringResource(id = R.string.delete_saved_icon_urls),
-                    description = stringResource(id = R.string.delete_saved_icon_urls_desc),
+                PurpleControlItem(
+                    title = "Limpar cache de ícones",
+                    description = "Remova os links de imagens armazenados.",
                     icon = Icons.Default.DeleteForever
                 ) {
-                    Prefs.remove(Prefs.SAVED_IMAGES)
-                    Prefs.remove(Prefs.SAVED_ARTWORK)
-                    Toast.makeText(context, "Done", Toast.LENGTH_SHORT).show()
+                    showClearCacheDialog = true
                 }
             }
         }
+        if (showClearCacheDialog) {
+            AlertDialog(
+                onDismissRequest = {
+                    showClearCacheDialog = false
+                },
+                title = {
+                    Text("Limpar cache de ícones?")
+                },
+                text = {
+                    Text(
+                        "Os links armazenados serão removidos. " +
+                        "As imagens poderão ser reenviadas, " +
+                        "consumindo mais dados."
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        Prefs.remove(Prefs.SAVED_IMAGES)
+                        Prefs.remove(Prefs.SAVED_ARTWORK)
+                        showClearCacheDialog = false
+                        Toast.makeText(
+                            context,
+                            "Cache limpo!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }) {
+                        Text("Limpar")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = {
+                        showClearCacheDialog = false
+                    }) {
+                        Text("Cancelar")
+                    }
+                }
+            )
+        }
+
         if (showDirConfigDialog) {
             AlertDialog(
                 onDismissRequest = { showDirConfigDialog = false },
@@ -283,7 +345,7 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                         showButtonsConfigDialog = false
                     }
                     ) {
-                        Text("Save")
+                        Text("Salvar")
                     }
                 },
                 icon = {
@@ -380,7 +442,7 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                 },
                 confirmButton = {
                     TextButton(onClick = {
-                        if (customActivityType.toInt() in 0..5) {
+                        if (customActivityType.toIntOrNull()?.let { it in 0..5 } == true) {
                             Prefs[Prefs.CUSTOM_ACTIVITY_TYPE] = customActivityType.toInt()
                             showActivityTypeDialog = false
                         }
@@ -443,7 +505,7 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                             if (customApplicationId.length !in Constants.MAX_APPLICATION_ID_LENGTH_RANGE || !customApplicationId.all { it.isDigit() }) {
                                 Toast.makeText(
                                     context,
-                                    "Please enter a valid Application ID",
+                                    "Informe um Application ID válido",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             } else {
@@ -464,7 +526,7 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                     imgurClientId = Prefs[Prefs.IMGUR_CLIENT_ID, Constants.IMGUR_CLIENT_ID]
                     showImgurClientIdDialog = false
                 },
-                title = { Text(stringResource(R.string.set_imgur_client_id)) },
+                title = { Text("Imgur Client ID") },
                 text = {
                     Column {
                         Spacer(modifier = Modifier.height(8.dp))
@@ -490,6 +552,211 @@ fun RpcSettings(onBackPressed: () -> Boolean) {
                         Text(stringResource(R.string.save))
                     }
                 },
+            )
+        }
+    }
+}
+@Composable
+private fun PurpleControlHeader() {
+    val colors = MaterialTheme.colorScheme
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                brush = Brush.linearGradient(
+                    listOf(
+                        colors.primaryContainer,
+                        colors.surface
+                    )
+                ),
+                shape = RoundedCornerShape(24.dp)
+            )
+            .border(
+                1.dp,
+                colors.primary.copy(alpha = 0.25f),
+                RoundedCornerShape(24.dp)
+            )
+            .padding(22.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Default.Tune,
+                contentDescription = null,
+                tint = colors.primary
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                "CONTROL CENTER",
+                color = colors.primary,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 2.sp
+            )
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        Text(
+            "Seu app, suas regras.",
+            fontSize = 25.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.onSurface
+        )
+
+        Spacer(Modifier.height(6.dp))
+
+        Text(
+            "Gerencie cada detalhe da sua presença no Discord.",
+            fontSize = 13.sp,
+            color = colors.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun PurpleControlSection(title: String) {
+    Text(
+        text = title,
+        color = MaterialTheme.colorScheme.primary,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.5.sp,
+        modifier = Modifier.padding(
+            top = 14.dp,
+            bottom = 4.dp,
+            start = 4.dp
+        )
+    )
+}
+
+@Composable
+private fun PurpleControlIcon(icon: ImageVector) {
+    val colors = MaterialTheme.colorScheme
+
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .background(
+                colors.primary.copy(alpha = 0.13f),
+                RoundedCornerShape(14.dp)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = colors.primary,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+@Composable
+private fun PurpleControlItem(
+    title: String,
+    description: String,
+    icon: ImageVector,
+    onClick: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = colors.surfaceVariant.copy(alpha = 0.55f),
+        onClick = onClick
+    ) {
+        Row(
+            modifier = Modifier.padding(15.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PurpleControlIcon(icon)
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.onSurface
+                )
+
+                Spacer(Modifier.height(4.dp))
+
+                Text(
+                    description,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                    color = colors.onSurfaceVariant
+                )
+            }
+
+            Icon(
+                Icons.Default.KeyboardArrowRight,
+                contentDescription = null,
+                tint = colors.primary
+            )
+        }
+    }
+}
+
+@Composable
+private fun PurpleControlSwitch(
+    title: String,
+    description: String,
+    icon: ImageVector,
+    isChecked: Boolean,
+    onToggle: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = if (isChecked)
+            colors.primaryContainer.copy(alpha = 0.45f)
+        else
+            colors.surfaceVariant.copy(alpha = 0.55f)
+    ) {
+        Row(
+            modifier = Modifier.padding(15.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PurpleControlIcon(icon)
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.onSurface
+                )
+
+                Spacer(Modifier.height(4.dp))
+
+                Text(
+                    description,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                    color = colors.onSurfaceVariant
+                )
+            }
+
+            Spacer(Modifier.width(8.dp))
+
+            Switch(
+                checked = isChecked,
+                onCheckedChange = { onToggle() }
             )
         }
     }
