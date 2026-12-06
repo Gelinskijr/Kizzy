@@ -14,6 +14,13 @@
 
 package com.my.kizzy.feature_apps_rpc
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.clip
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.provider.Settings
@@ -78,17 +85,38 @@ fun AppsRPC(
     var searchText by remember { mutableStateOf("") }
     var isSearchBarVisible by remember { mutableStateOf(false) }
 
+    var appFilter by remember { mutableStateOf(0) }
+
+    val enabledCount = state.apps.count {
+        state.enabledApps[it.pkg] == true
+    }
+
+    val filteredApps = state.apps.filter { app ->
+        val matchesSearch =
+            app.name.contains(searchText, ignoreCase = true) ||
+            app.pkg.contains(searchText, ignoreCase = true)
+
+        val enabled = state.enabledApps[app.pkg] == true
+
+        matchesSearch && when (appFilter) {
+            1 -> enabled
+            2 -> !enabled
+            else -> true
+        }
+    }.sortedBy { it.name.lowercase() }
+
+
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Column {
                         Text(
-                            text = stringResource(id = R.string.main_appDetection),
-                            style = MaterialTheme.typography.headlineLarge,
+                            text = "Purple Detect",
+                            style = MaterialTheme.typography.titleLarge,
                         )
                     }
                 },
@@ -146,10 +174,11 @@ fun AppsRPC(
                         }
                     }
                     item {
-                        SwitchBar(
-                            title = stringResource(id = R.string.enable_appsRpc),
-                            isChecked = serviceEnabled,
-                            enabled = hasUsageAccess
+                        PurpleDetectHeader(
+                            running = serviceEnabled,
+                            permission = hasUsageAccess,
+                            total = state.apps.size,
+                            enabledCount = enabledCount
                         ) {
                             serviceEnabled = !serviceEnabled
                             when (serviceEnabled) {
@@ -169,27 +198,188 @@ fun AppsRPC(
                             }
                         }
                     }
+                    item {
+                        PurpleDetectFilters(
+                            selected = appFilter,
+                            onSelected = { appFilter = it },
+                            search = searchText,
+                            onSearch = { searchText = it }
+                        )
+                    }
+
+                    if (filteredApps.isEmpty()) {
+                        item {
+                            Text(
+                                "Nenhum aplicativo encontrado",
+                                modifier = Modifier.padding(24.dp)
+                            )
+                        }
+                    }
+
                     items(
-                        state.apps.size,
-                        key = { idx -> state.apps[idx].pkg }
+                        filteredApps.size,
+                        key = { filteredApps[it].pkg }
                     ) { i ->
-                        if (searchText.isEmpty() || state.apps[i].name.contains(
-                                searchText,
-                                ignoreCase = true
-                            ) || state.apps[i].pkg.contains(searchText, ignoreCase = true)
+                        val app = filteredApps[i]
+
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 4.dp),
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             AppsItem(
-                                name = state.apps[i].name,
-                                pkg = state.apps[i].pkg,
-                                isChecked = state.enabledApps[state.apps[i].pkg] ?: false,
-                                onClick = { updateAppEnabled(state.apps[i].pkg) }
+                                name = app.name,
+                                pkg = app.pkg,
+                                isChecked = state.enabledApps[app.pkg] ?: false,
+                                onClick = { updateAppEnabled(app.pkg) }
                             )
-                        } else {
-                            Spacer(modifier = Modifier.height(0.dp))
                         }
                     }
                 }
             }
         }
+    }
+}
+@Composable
+private fun PurpleDetectHeader(
+    running: Boolean,
+    permission: Boolean,
+    total: Int,
+    enabledCount: Int,
+    onToggle: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        colors.primaryContainer,
+                        colors.surface
+                    )
+                )
+            )
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Icon(
+            Icons.Default.AppsOutage,
+            contentDescription = null,
+            tint = colors.primary,
+            modifier = Modifier.size(36.dp)
+        )
+
+        Text(
+            "PURPLE DETECT",
+            fontSize = 26.sp,
+            color = colors.primary
+        )
+
+        Text(
+            "Sua atividade em tempo real.",
+            color = colors.onSurface
+        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Deteccao automatica")
+
+                Text(
+                    if (running)
+                        "Servico ativo"
+                    else
+                        "Servico desativado",
+                    color = colors.primary,
+                    fontSize = 12.sp
+                )
+            }
+
+            Switch(
+                checked = running,
+                enabled = permission,
+                onCheckedChange = { onToggle() }
+            )
+        }
+
+        Divider()
+
+        Row {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    total.toString(),
+                    fontSize = 30.sp,
+                    color = colors.primary
+                )
+                Text("Apps encontrados", fontSize = 12.sp)
+            }
+
+            Column(Modifier.weight(1f)) {
+                Text(
+                    enabledCount.toString(),
+                    fontSize = 30.sp,
+                    color = colors.primary
+                )
+                Text("Apps habilitados", fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PurpleDetectFilters(
+    selected: Int,
+    onSelected: (Int) -> Unit,
+    search: String,
+    onSearch: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        OutlinedTextField(
+            value = search,
+            onValueChange = onSearch,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+            placeholder = {
+                Text("Pesquisar aplicativos...")
+            },
+            leadingIcon = {
+                Icon(Icons.Outlined.Search, null)
+            }
+        )
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            listOf(
+                "Todos",
+                "Ativos",
+                "Inativos"
+            ).forEachIndexed { index, label ->
+                FilterChip(
+                    selected = selected == index,
+                    onClick = { onSelected(index) },
+                    label = { Text(label) }
+                )
+            }
+        }
+
+        Text(
+            "Aplicativos instalados",
+            style = MaterialTheme.typography.titleMedium
+        )
     }
 }

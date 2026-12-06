@@ -38,7 +38,7 @@ fun homeFeaturesProvider(
     val ctx = LocalContext.current
     return listOf(
         HomeFeature(
-            title = stringResource(id = R.string.main_appDetection),
+            title = "Purple Detect",
             icon = R.drawable.ic_apps,
             route = Routes.APPS_DETECTION,
             isChecked = AppUtils.appDetectionRunning(),
